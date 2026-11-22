@@ -44,6 +44,7 @@
       ${txt(295,27,title,23,'text-anchor="middle" class="motion-panel-title"')}
       ${grid()}${space(type)}${pointPaths}
       <g class="radar-clutter"><rect x="44" y="339" width="12" height="12" rx="2"/><rect x="169" y="355" width="12" height="12" rx="2"/></g>
+      <g class="radar-source-targets" role="group" aria-label="Original target points retained in radar measurements">${base.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="7" fill="${doppler[i]}"/>`).join('')}</g>
       ${points}
       <g class="radar-object-key" aria-label="Colored circles are targets; gray squares are clutter"><circle cx="42" cy="389" r="5" fill="#eebd27"/>${txt(53,394,'Target',13)}<rect x="123" y="384" width="10" height="10" rx="2" fill="#edf1f5" stroke="#9dabb7"/>${txt(140,394,'Clutter',13)}</g>${txt(145,416,'Radar measurements',14,'text-anchor="middle" class="motion-muted"')}
       ${edge('M370 374V344',1,id)}${edge('M370 295V268',2,id)}${edge('M370 215V148',3,id)}
