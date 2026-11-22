@@ -66,3 +66,5 @@ dialog{border:1px solid #dce3eb;border-radius:12px;background:#fff;color:#111a25
 .f2-equation-pair{display:flex;align-items:center;justify-content:center;gap:1.25cqw}.f2-explanation{padding:.5cqw 0 .6cqw}.f2-equations math{margin:.25cqw 0}.f2-equation-pair math{font-size:1.18cqw}.f2-final-equations math{font-size:1.14cqw}
 @media(max-width:700px) and (orientation:portrait){.f2-equation-pair{display:block}.f2-equation-pair math,.f2-final-equations math{font-size:15px}.f2-explanation{padding:13px 0}.f2-equations math{margin:8px 0}}
 @media(min-width:701px){.mmlip-encoder .slide-body,.mmlip-confidence .slide-body{padding-bottom:.4cqw}.f2-explanation{padding:.35cqw 0 .4cqw}}
+
+.f2-curriculum-axis{fill:none;stroke:#182a3b;stroke-width:1.8}
