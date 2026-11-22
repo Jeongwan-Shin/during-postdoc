@@ -46,7 +46,7 @@
   layer(3,['Detection','Ego trajectory','Agent trajectory','Motion state','Tracking','QA','Description','Physical CoT'].map((t,i)=>box(30+i%4*144,251+Math.floor(i/4)*39,132,31,[t],i===7?'#fff3cd':'#f6f9fb')).join('')),620,333,'Radar-equipped source clips, held-out test split and multi-task supervised instruction data');}
  function training(id,rewardDetails=false){return svg(id,
   box(20,18,580,48,['Radar-aware SFT checkpoint'],'#e8f1e5')+arrow('M310 68V86',id)+box(20,92,580,42,['One multimodal prompt'],'#f5f8fb')+
-  layer(1,Array.from({length:4},(_,i)=>box(20+i*147,164,137,42,[rewardDetails?['Response 1','Response 2','…','Response N'][i]:`Response ${i+1}`],'#e9f1f9')).join('')+Array.from({length:4},(_,i)=>arrow(`M310 135V148H${88+i*147}V160`,id)).join(''))+
+  layer(1,Array.from({length:4},(_,i)=>(rewardDetails?`<g data-grpo-response="${i}">`:'')+box(20+i*147,164,137,42,[rewardDetails?['Response 1','Response 2','…','Response N'][i]:`Response ${i+1}`],'#e9f1f9')+(rewardDetails?'</g>':'')).join('')+Array.from({length:4},(_,i)=>arrow(`M310 135V148H${88+i*147}V160`,id)).join(''))+
   layer(2,arrow('M310 208V227',id)+(rewardDetails?window.RAPHY_REWARD_HOTSPOTS(id):box(20,233,580,46,['GT checks: ego · objects · cues · rationale · trajectory'],'#fff3cd')))+
   layer(3,arrow(rewardDetails?'M310 359V377':'M310 281V299',id)+box(20,rewardDetails?383:305,354,43,['Group-relative advantages'],'#efe7f6'))+
   layer(4,arrow(rewardDetails?'M376 405H410':'M376 327H410',id)+box(416,rewardDetails?383:305,184,43,['Clipped GRPO update'],'#dcecf9')),620,rewardDetails?443:365,'Sample grouped responses, verify physical quantities and apply group-relative policy optimization');}
