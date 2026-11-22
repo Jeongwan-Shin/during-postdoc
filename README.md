@@ -22,3 +22,7 @@ Content is in `dist/slides.js`; styles are in `dist/styles.css`. Add slides to `
 Serve `dist` using any static HTTP server. Keyboard: arrows, Home/End, O for overview, F for fullscreen, P for print. Touch: swipe horizontally. Direct slide links use `#/1` through `#/6`.
 
 White background, black text, DGIST blue (#064b91), blue footer bar, original lab wordmark, and the DGIST mark from the supplied design reference. The linked PyTorch Day repository informed slide navigation and a large presentation canvas.
+
+## Browser editor
+
+Click 편집 (or E) to edit slide text directly or use the labeled panel. Add, duplicate, reorder, delete, undo, and add PNG/JPEG/WebP images (up to 1.5 MB each). Changes save automatically in this browser's local storage. They are not synchronized to the hosted source or other devices. Export a JSON backup and import it on another device to continue. Closing the editor restores presentation mode. The original source content remains in `dist/slides.js`.
