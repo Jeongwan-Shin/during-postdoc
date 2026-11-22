@@ -91,5 +91,6 @@
     const count=el.querySelector('.scene-state');if(count){count.innerHTML=`<span>${step+1} / ${stages.length}</span><span class="build-description"> · ${stages[step]}</span>`;count.setAttribute('aria-label',`${step+1} of ${stages.length}: ${stages[step]}`);}
     const next=el.querySelector('[data-scene-next]');if(next){next.disabled=editing;next.textContent=step===stages.length-1?'Next slide':'Reveal next';}
   }
+  window.MOTION_SVG={C,doppler,txt,frost,flame,layer,block,edge,tokenRow,escape};
   window.ALIGNMENT_SCENE={render,update,maxStep:stages.length-1};
 })();

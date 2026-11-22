@@ -7,7 +7,7 @@
   <meta name="description" content="During PostDoc by Jeongwan Shin. A responsive presentation of postdoctoral research, seminar reflections, and future research plans.">
   <title>During PostDoc · Jeongwan Shin</title>
   <link rel="icon" href="assets/dgist.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <div class="shell">
@@ -37,9 +37,9 @@
     <button id="delete-slide" class="editor-button danger-button">Delete this slide</button>
   </aside>
   <dialog id="confirm-edit" aria-labelledby="confirm-heading"><div class="dialog-top"><h2 id="confirm-heading">Confirm changes</h2><button class="quiet-button close-button" data-close="confirm-edit" aria-label="Close confirmation">×</button></div><p id="confirm-message" class="confirm-message"></p><div class="confirm-actions"><button id="confirm-cancel" class="editor-button">Cancel</button><button id="confirm-accept" class="action-button">Continue</button></div></dialog>
-  <dialog id="original-figure" class="figure-dialog" aria-labelledby="figure-heading"><div class="dialog-top"><div><p class="dialog-eyebrow">MMLIP</p><h2 id="figure-heading">Original Figure 1</h2></div><button class="quiet-button close-button" data-close="original-figure" aria-label="Close figure">×</button></div><div class="figure-scroll"><img src="assets/mmlip-figure1.png" alt="Figure 1 compares vision-based alignment, projector-based alignment, and mmLIP"></div><p class="figure-caption">This slide rebuilds panels (a) and (b). The original also includes mmLIP in panel (c).</p></dialog>
+  <dialog id="original-figure" class="figure-dialog" aria-labelledby="figure-heading"><div class="dialog-top"><div><p class="dialog-eyebrow">MMLIP</p><h2 id="figure-heading">Original Figure 1</h2></div><button class="quiet-button close-button" data-close="original-figure" aria-label="Close figure">×</button></div><div class="figure-scroll"><img src="assets/mmlip-figure1.png" alt="Figure 1 compares vision-based alignment, projector-based alignment, and mmLIP"></div><p class="figure-caption">The vector slides rebuild panels (a–b) and panel (c), preserving the two-stage mmLIP training flow.</p></dialog>
   <div id="editor-toast" class="editor-toast" role="status" hidden></div>
   <div id="announcement" role="status" class="sr-only"></div>
-  <script src="slides.js"></script><script src="alignment.js"></script><script src="app.js"></script>
+  <script src="slides.js?v=5"></script><script src="alignment.js?v=5"></script><script src="mmlip-stages.js?v=5"></script><script src="app.js?v=5"></script>
 </body>
 </html>
