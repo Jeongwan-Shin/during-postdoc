@@ -140,3 +140,8 @@ dialog{border:1px solid #dce3eb;border-radius:12px;background:#fff;color:#111a25
 @media print{.ts-detail{display:block!important;margin-bottom:12px}.ts-hover-hint,.ts-replay,.ts-close{display:none!important}.ts-explanation-dock{min-height:0}.ts-node,.ts-orbit,.ts-order-line{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}}
 @media(min-width:701px){.ts-svg{height:20.5cqw}.ts-explanation-dock{min-height:11.7cqw}.ts-detail-columns h3{font-size:1.2cqw}.ts-detail-columns p{font-size:1.15cqw;line-height:1.42}}
 @media(min-width:701px){.token-space-slide .slide-body{padding-bottom:0}.ts-layout{margin-top:.8cqw}.ts-provenance{margin-top:.1cqw}}
+
+/* Source-faithful vector remake of PPT slide 12. */
+.dg-heading .alignment-title{font-size:2.8cqw;line-height:1.18}.dg-viewport{margin:.8cqw 0 .45cqw;overflow-x:auto;overflow-y:hidden}.dg-svg{display:block;width:100%;height:auto;font-family:inherit}.dg-svg text{font-family:inherit}.dg-caption p{font-size:12.5px;line-height:1.35;color:#4d687f;margin:0}.dg-corpus p{font-size:19px;line-height:25px;font-weight:600;color:#19518b;margin:0;white-space:nowrap}.dg-test p{font-size:12px;line-height:16px;color:#607a90;text-align:right;margin:0}.data-generation-slide .slide-body{padding-bottom:.2cqw}.data-generation-slide .source-reveal-tools{margin-top:.25cqw}
+@media(max-width:700px) and (orientation:portrait){.dg-heading .alignment-title{font-size:23px}.dg-viewport{margin:18px 0;overflow:auto}.dg-svg{width:1100px;max-width:none}.data-generation-slide .slide-body{padding-bottom:90px}}
+@media print{.dg-svg{width:100%!important;max-width:100%!important}.dg-viewport{overflow:visible!important}}
