@@ -1,0 +1,24 @@
+# During PostDoc
+
+A responsive, static presentation for Jeongwan Shin, DGIST Intelligent Radio Sensing Lab.
+
+## Content
+
+1. During PostDoc
+2. Contents
+3. First research topic: https://openreview.net/pdf?id=yh7GIsTnFh
+4. Second research topic: https://openreview.net/pdf?id=Ks3gpeXBaZ
+5. Reflections on recent external seminars (heading only)
+6. Future research plans (heading only)
+
+The two research sections are source-linked chapter openings, awaiting readable PDFs. OpenReview required browser verification during preparation, so no paper title, method, claim, or result has been invented. The provided reference PDF is used solely for design and presenter affiliation.
+
+## Editing
+
+Content is in `dist/slides.js`; styles are in `dist/styles.css`. Add slides to `window.POSTDOC_SLIDES`; navigation and page counts update automatically. Update chapter links (`data-goto`) when inserting slides before an existing chapter. All hosted assets are under `dist/assets`.
+
+## Viewing
+
+Serve `dist` using any static HTTP server. Keyboard: arrows, Home/End, O for overview, F for fullscreen, P for print. Touch: swipe horizontally. Direct slide links use `#/1` through `#/6`.
+
+White background, black text, DGIST blue (#064b91), blue footer bar, original lab wordmark, and the DGIST mark from the supplied design reference. The linked PyTorch Day repository informed slide navigation and a large presentation canvas.
