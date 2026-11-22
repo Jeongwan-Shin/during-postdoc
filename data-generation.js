@@ -42,5 +42,6 @@
  </svg>`;}
  function render(s,edit){return `<div class="alignment-heading dg-heading">${edit('title',s.title,'h1','alignment-title')}</div><div class="dg-viewport alignment-viewport">${diagram(s,edit)}</div>${tools()}`;}
  const steps=['Raw multimodal driving clips','VLM descriptions of scene and interaction','Human category and metadata labels','Video + metadata RAG expands long-tail scenarios','Generate multi-task SFT instruction–response pairs','Generate explicit structured physical rationale','Training corpus and separately reserved test clips'];
+ window.RAPHY_DATA_VECTOR={definitions,icon,miniRoad};
  window.RAPHY_SCENES.data={render,maxStep:steps.length-1,update:(el,step,editing)=>update(el,step,editing,steps,'data-generation-slide')};
 })();
