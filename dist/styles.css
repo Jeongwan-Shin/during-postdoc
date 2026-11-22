@@ -68,3 +68,6 @@ dialog{border:1px solid #dce3eb;border-radius:12px;background:#fff;color:#111a25
 @media(min-width:701px){.mmlip-encoder .slide-body,.mmlip-confidence .slide-body{padding-bottom:.4cqw}.f2-explanation{padding:.35cqw 0 .4cqw}}
 
 .f2-curriculum-axis{fill:none;stroke:#182a3b;stroke-width:1.8}
+
+/* Match the paper’s explicit confidence → weight → loss flow. */
+.f2-pipeline-arrow{fill:none;stroke:#182a3b;stroke-width:1.6;stroke-linejoin:round}.f2-stopgrad-arrow{stroke:#d6544d;stroke-dasharray:5 3}.f2-stopgrad-label{fill:#d6544d}.f2-schedule-card{filter:drop-shadow(0 2px 5px #18324816)}
