@@ -24,7 +24,7 @@
   function migrate(data){
     const restored=normalize(data);
     if((data.contentRevision||1)>=window.POSTDOC_CONTENT_REVISION)return restored;
-    const priorDefaults=data.contentRevision===9?window.POSTDOC_REVISION_9_SLIDES:data.contentRevision===8?window.POSTDOC_REVISION_8_SLIDES:data.contentRevision===7?window.POSTDOC_REVISION_7_SLIDES:data.contentRevision===6?window.POSTDOC_REVISION_6_SLIDES:data.contentRevision===5?window.POSTDOC_REVISION_5_SLIDES:data.contentRevision===4?window.POSTDOC_REVISION_4_SLIDES:data.contentRevision===3?window.POSTDOC_REVISION_3_SLIDES:(data.contentRevision===2?window.POSTDOC_REVISION_2_SLIDES:window.POSTDOC_PREVIOUS_SLIDES);
+    const priorDefaults=data.contentRevision===10?window.POSTDOC_REVISION_10_SLIDES:data.contentRevision===9?window.POSTDOC_REVISION_9_SLIDES:data.contentRevision===8?window.POSTDOC_REVISION_8_SLIDES:data.contentRevision===7?window.POSTDOC_REVISION_7_SLIDES:data.contentRevision===6?window.POSTDOC_REVISION_6_SLIDES:data.contentRevision===5?window.POSTDOC_REVISION_5_SLIDES:data.contentRevision===4?window.POSTDOC_REVISION_4_SLIDES:data.contentRevision===3?window.POSTDOC_REVISION_3_SLIDES:(data.contentRevision===2?window.POSTDOC_REVISION_2_SLIDES:window.POSTDOC_PREVIOUS_SLIDES);
     const previous=new Map(priorDefaults.map(s=>[s.id,s]));
     const defaults=new Map(window.POSTDOC_SLIDES.map(s=>[s.id,s]));
     for(const slide of restored){
@@ -39,7 +39,9 @@
     for(const [id,afterId] of [['mmlip-figure2-encoder','mmlip-ours'],['mmlip-figure2-confidence','mmlip-figure2-encoder']]){if(!restored.some(s=>s.id===id)){const anchor=restored.findIndex(s=>s.id===afterId);restored.splice(anchor<0?Math.min(5,restored.length):anchor+1,0,clone(defaults.get(id)));}}
     if(!restored.some(s=>s.id==='mmlip-front-lunge')){const anchor=restored.findIndex(s=>s.id==='mmlip-figure2-confidence');restored.splice(anchor<0?Math.min(7,restored.length):anchor+1,0,clone(defaults.get('mmlip-front-lunge')));}
     if(!restored.some(s=>s.id==='mmlip-multitask-output')){const anchor=restored.findIndex(s=>s.id==='mmlip-front-lunge');restored.splice(anchor<0?Math.min(8,restored.length):anchor+1,0,clone(defaults.get('mmlip-multitask-output')));}
-    if(!restored.some(s=>s.id==='mmlip-table1')){const anchor=restored.findIndex(s=>s.id==='mmlip-multitask-output');restored.splice(anchor<0?Math.min(9,restored.length):anchor+1,0,clone(defaults.get('mmlip-table1')));}
+    if(!restored.some(s=>s.id==='mmlip-table1'))restored.push(clone(defaults.get('mmlip-table1')));
+    const resultsIndex=restored.findIndex(s=>s.id==='mmlip-table1'),demoIndex=restored.findIndex(s=>s.id==='mmlip-front-lunge');
+    if(resultsIndex>=0&&demoIndex>=0&&resultsIndex!==demoIndex+1){const [resultSlide]=restored.splice(resultsIndex,1);restored.splice(restored.findIndex(s=>s.id==='mmlip-front-lunge')+1,0,resultSlide);}
     return restored;
   }
   try{const cached=localStorage.getItem(KEY);if(cached)slides=migrate(JSON.parse(cached));}catch{loadError='Could not read saved changes. Please import a backup if you have one.';}
