@@ -121,3 +121,8 @@ dialog{border:1px solid #dce3eb;border-radius:12px;background:#fff;color:#111a25
 @media print{.source-reveal{opacity:1!important;visibility:visible!important;pointer-events:auto!important}.source-reveal-tools{display:none!important}}
 
 @media(min-width:701px){.slide.sensor-source-slide .sensor-source-viewport{margin-top:.4cqw}}
+
+/* Three-pillar RaPhy introduction, inspired by the supplied reference. */
+.requirements-heading .alignment-title{font-size:2.8cqw;line-height:1.18}.requirements-viewport{margin:1.35cqw 0 .5cqw;overflow-x:auto;overflow-y:hidden}.requirements-svg{display:block;width:100%;height:auto;font-family:inherit}.requirements-svg text{font-family:inherit}.requirements-copy p{font-family:inherit;font-size:14px;line-height:1.3;color:#425d73;margin:0}.radar-requirements-slide .slide-body{padding-bottom:.4cqw}.radar-requirements-slide .alignment-tools{margin-top:.5cqw}
+@media(max-width:700px) and (orientation:portrait){.requirements-heading .alignment-title{font-size:23px}.requirements-viewport{margin:20px 0;overflow:auto}.requirements-svg{width:1000px;max-width:none}.radar-requirements-slide .slide-body{padding-bottom:90px}}
+@media print{.requirements-svg{width:100%!important;max-width:100%!important}.requirements-viewport{overflow:visible!important}}
