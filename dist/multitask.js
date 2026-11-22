@@ -1,39 +1,39 @@
-/* RadarLLM outputs from the same recorded mmFI Front Lunge snapshot as slide 8. */
+/* Same captured radar input; instruction selection switches stored Front Lunge responses. */
 (() => {
   const D=window.FRONT_LUNGE_DATA,{txt,layer,block,edge,escape}=window.MOTION_SVG;
   const O=D.model_outputs.find(o=>o.input_frame===221);
-  const stages=['mmLIP + Projector + LLM','Captioning output','Action recognition output','Action QA output','Active-limb QA output','Four-task snapshot complete'];
-  const taskDefs=[
-    {field:'captionOutput',title:'Sentence generation',type:'Captioning',prompt:'Describe the action being performed.',reference:O.sentence.text,correct:O.sentence.correct},
-    {field:'actionOutput',title:'Action recognition',type:'Classification',prompt:'Identify the action class.',reference:O.action_rec.text,correct:O.action_rec.correct},
-    {field:'qaOutput',title:'QA · Action',type:'Action question',prompt:D.questions.qa,reference:O.qa.answer,correct:O.qa.correct},
-    {field:'limbOutput',title:'QA · Active limb',type:'Body-part question',prompt:D.questions.limb,reference:O.limb.answer,correct:O.limb.correct}
+  const tasks=[
+    {instruction:'captionInstruction',output:'captionOutput',name:'Captioning',prompt:'Describe the action being performed in one sentence.',reference:O.sentence.text,correct:O.sentence.correct},
+    {instruction:'actionInstruction',output:'actionOutput',name:'Action Recognition',prompt:'Identify the action class. Respond with: The action being performed is <action name>.',reference:O.action_rec.text,correct:O.action_rec.correct},
+    {instruction:'qaInstruction',output:'qaOutput',name:'Action QA',prompt:'Which action is represented by this point cloud? Answer with only the action name.',reference:O.qa.answer,correct:O.qa.correct},
+    {instruction:'limbInstruction',output:'limbOutput',name:'Active-limb QA',prompt:'Which single body part is primarily moving in this action? Answer with only the body part name.',reference:O.limb.answer,correct:O.limb.correct}
   ];
-  function radar(id){
-    const f=D.frames.find(f=>f.frame===221),c=D.render.axes.center,az=D.render.view.azim*Math.PI/180,el=D.render.view.elev*Math.PI/180;
-    const project=p=>{const x=p[0]-c[0],y=p[1]-c[1],z=p[2]-c[2],dep=Math.cos(az)*x+Math.sin(az)*y;return [62+36*(-Math.sin(az)*x+Math.cos(az)*y),63-36*(Math.cos(el)*z-Math.sin(el)*dep)];};
-    return `<g role="group" aria-label="Actual Front Lunge radar points from source frame 221"><path d="M14 101L108 107M20 104L34 91M34 91H110" fill="none" stroke="#d6e1e9"/><g clip-path="url(#${id}-radar-clip)">${f.points.map(p=>{const [x,y]=project(p),v=Math.min(1,Math.pow(Math.abs(p[3])/D.render.doppler.vmax,D.render.doppler.gamma)),fade=Math.round(255*(1-v)),color=p[3]<0?`rgb(${fade},${fade},255)`:`rgb(255,${fade},${fade})`;return `<circle cx="${x}" cy="${y}" r="2.2" fill="${color}" stroke="#8493a2" stroke-width=".3"/>`;}).join('')}</g>${txt(62,126,'Radar input',14,'text-anchor="middle" class="motion-muted"')}</g>`;
-  }
   function pipeline(id){
-    return `<svg class="motion-panel multitask-flow" viewBox="0 0 1200 140" role="group" aria-label="Radar input passes through mmLIP and a learned projector into an LLM; task prompts select four outputs" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}-radar-clip"><rect x="8" y="8" width="106" height="100"/></clipPath><marker id="${id}-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#97a8b7"/></marker></defs>
-      ${radar(id)}${edge('M116 57H145',0,id)}${block(152,31,145,53,'mmLIP','#f5c4bf',false,0)}${edge('M300 57H329',0,id)}
-      ${layer(0,[0,1,2,3,4].map((_,i)=>`<rect x="${337+i*15}" y="48" width="11" height="16" rx="2" fill="${['#e7bd4c','#4facc3','#6589bf','#d4dfe8','#9872b6'][i]}"/>`).join('')+txt(372,103,'Radar tokens',14,'text-anchor="middle" class="motion-muted"'),'Aligned radar tokens')}
-      ${edge('M415 57H441',0,id)}${block(449,31,145,53,'Projector','#eee0f0',false,0)}${edge('M598 57H690',0,id)}${block(698,31,210,53,'Large Language Model','#fff3c8',false,0)}
-      ${layer(0,`<rect x="1000" y="28" width="190" height="59" rx="5" fill="#f0f5fa" stroke="#b6c9da"/>${txt(1095,54,'Task-specific',17,'text-anchor="middle"')}${txt(1095,76,'prompt',17,'text-anchor="middle"')}`,'A different prompt is used for each task')}${edge('M995 57H915',0,id)}
-      ${edge('M803 87V108H600V124',1,id)}${layer(0,txt(635,22,'mmLIP + LLM',16,'text-anchor="middle" fill="#2e608c"'))}
+    return `<svg class="motion-panel multitask-flow" viewBox="0 0 1000 110" role="group" aria-label="Fixed radar input to mmLIP, projector, and LLM, conditioned on the selected text instruction" xmlns="http://www.w3.org/2000/svg"><defs><marker id="${id}-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#97a8b7"/></marker></defs>
+      ${edge('M0 56H28',0,id)}${block(36,32,150,47,'mmLIP','#f5c4bf',false,0)}${edge('M190 56H226',0,id)}
+      ${layer(0,[0,1,2,3,4].map((_,i)=>`<rect x="${233+i*15}" y="48" width="11" height="16" rx="2" fill="${['#e7bd4c','#4facc3','#6589bf','#d4dfe8','#9872b6'][i]}"/>`).join('')+txt(268,96,'Radar tokens',14,'text-anchor="middle" class="motion-muted"'),'Fixed radar representation')}
+      ${edge('M310 56H344',0,id)}${block(352,32,155,47,'Projector','#eee0f0',false,0)}${edge('M511 56H640',0,id)}${block(649,32,245,47,'Large Language Model','#fff3c8',false,0)}
+      ${edge('M772 0V26',0,id)}${edge('M772 82V108',0,id)}
     </svg>`;
   }
-  function card(s,t,i,editable){
-    const original=(s[t.field]??t.reference)===t.reference;
-    return `<article class="multitask-card scene-reveal" data-task-reveal="${i+1}"><div class="multitask-card-heading"><h2>${t.title}</h2><span class="multitask-status ${original&&t.correct?'matches':''}">${original?(t.correct?'Matches input GT':'Mismatch'):'Edited output'}</span></div><p class="multitask-prompt">${escape(t.prompt)}</p>${editable(t.field,s[t.field]??t.reference,'p','multitask-answer')}<span class="multitask-type">${t.type}</span></article>`;
+  function panel(s,t,i,id,editable){
+    const instruction=s[t.instruction]??t.prompt,answer=s[t.output]??t.reference,original=instruction===t.prompt&&answer===t.reference;
+    return `<section id="${id}-panel-${i}" class="instruction-task-panel" role="tabpanel" aria-labelledby="${id}-tab-${i}" data-task-panel="${i}" ${i?'hidden':''}><div class="instruction-box"><div class="instruction-box-heading"><span>Text instruction</span><span class="instruction-task-name">${t.name}</span></div>${editable(t.instruction,instruction,'p','instruction-copy')}</div><div class="multitask-flow-viewport alignment-viewport">${pipeline(id+'-'+i)}</div><section class="instruction-response" aria-live="polite"><div class="instruction-box-heading"><span>Generated response</span><span class="instruction-match ${original&&t.correct?'matches':''}">${original?(t.correct?'Matches input GT':'Mismatch'):'Edited example'}</span></div>${editable(t.output,answer,'p','instruction-answer')}</section></section>`;
   }
   function render(s,editable){
-    const id='multitask-'+s.id.replace(/[^a-z0-9-]/gi,'');
-    return `<div class="alignment-heading">${editable('title',s.title,'h1','alignment-title')}${editable('subtitle',s.subtitle,'p','alignment-subtitle')}</div><div class="multitask-flow-viewport alignment-viewport">${pipeline(id)}</div><div class="multitask-grid">${taskDefs.map((t,i)=>card(s,t,i,editable)).join('')}</div><p class="multitask-source-note">Same Front Lunge example · mmFI S04/9 · Train split · Source prediction: frame 221 (5.5 s) · Stored demo outputs</p><div class="multitask-summary scene-reveal" data-task-reveal="5"><span class="multitask-count">4 / 4 tasks match input GT</span>${editable('body',s.body,'p')}</div><div class="alignment-tools"><button class="scene-button" data-scene-reset>Reset</button><span class="scene-state" aria-live="polite"></span><button class="scene-button scene-advance" data-scene-next>Reveal next</button><a class="scene-button lunge-source" href="${escape(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">Demo source</a></div>`;
+    const id='instruction-'+s.id.replace(/[^a-z0-9-]/gi,'');
+    return `<div class="alignment-heading">${editable('title',s.title,'h1','alignment-title')}${editable('subtitle',s.subtitle,'p','alignment-subtitle')}</div><div class="instruction-layout"><figure class="lunge-input instruction-capture" data-demo-interactive><div class="lunge-visual"><img class="lunge-capture" src="assets/front-lunge-capture.png" alt="Same captured Front Lunge radar view as slide 8, fixed at 5.9 seconds with the left leg active"></div><figcaption>Front Lunge · Left leg</figcaption><span class="instruction-capture-tag">Captured view · 5.9 s</span><span class="instruction-fixed-label">Same radar input</span></figure><div class="instruction-workspace"><div class="instruction-selector" role="tablist" aria-label="Text instruction task">${tasks.map((t,i)=>`<button id="${id}-tab-${i}" class="instruction-tab" role="tab" aria-selected="${i===0}" aria-controls="${id}-panel-${i}" tabindex="${i?'-1':'0'}" data-instruction-task="${i}">${t.name}</button>`).join('')}</div><div class="instruction-task-panels">${tasks.map((t,i)=>panel(s,t,i,id,editable)).join('')}</div><p class="instruction-example-note">Instruction examples select recorded demo responses.</p></div></div><p class="multitask-source-note">Same Front Lunge example · mmFI S04/9 · Train split · Source prediction: frame 221 (5.5 s)</p><div class="instruction-takeaway">${editable('body',s.body,'p')}</div><div class="alignment-tools"><button class="scene-button" data-scene-reset>Reset</button><span class="scene-state" aria-live="polite"></span><button class="scene-button scene-advance" data-scene-next>Next instruction</button><a class="scene-button lunge-source" href="${escape(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">Demo source</a></div>`;
   }
   function update(el,step,editing){
-    const n=editing?5:step;el.dataset.build=String(n);el.querySelectorAll('[data-reveal],[data-task-reveal]').forEach(g=>{const show=Number(g.dataset.reveal??g.dataset.taskReveal)<=n;g.classList.toggle('revealed',show);g.setAttribute('aria-hidden',String(!show));});
-    el.querySelector('.scene-state').innerHTML=`<span>${step+1} / 6</span><span class="build-description"> · ${stages[step]}</span>`;const next=el.querySelector('[data-scene-next]');next.disabled=editing;next.textContent=step===5?'Next slide':'Reveal next';
+    const index=Math.max(0,Math.min(tasks.length-1,step));el.dataset.build=String(index);
+    el.querySelectorAll('[data-task-panel]').forEach(panel=>{panel.hidden=Number(panel.dataset.taskPanel)!==index;});
+    el.querySelectorAll('[data-instruction-task]').forEach(button=>{const selected=Number(button.dataset.instructionTask)===index;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;});
+    el.querySelectorAll('[data-reveal]').forEach(g=>{g.classList.add('revealed');g.setAttribute('aria-hidden','false');});
+    const selector=el.querySelector('.instruction-selector');
+    const select=i=>el.dispatchEvent(new CustomEvent('postdoc:scene-step',{bubbles:true,detail:{step:i}}));
+    selector.onclick=e=>{const button=e.target.closest('[data-instruction-task]');if(button){e.stopPropagation();select(Number(button.dataset.instructionTask));}};
+    selector.onkeydown=e=>{let next;if(e.key==='ArrowRight')next=(index+1)%4;else if(e.key==='ArrowLeft')next=(index+3)%4;else if(e.key==='Home')next=0;else if(e.key==='End')next=3;else return;e.preventDefault();e.stopPropagation();select(next);selector.querySelector(`[data-instruction-task="${next}"]`).focus();};
+    el.querySelector('.scene-state').innerHTML=`<span>${index+1} / 4</span><span class="build-description"> · ${tasks[index].name}</span>`;const next=el.querySelector('[data-scene-next]');next.disabled=editing;next.textContent=index===3?'Next slide':'Next instruction';
   }
-  window.MULTITASK_SCENE={render,update,maxStep:5};
+  window.MULTITASK_SCENE={render,update,maxStep:3};
 })();
