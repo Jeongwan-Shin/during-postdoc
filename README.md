@@ -29,10 +29,12 @@ Click Edit (or E) to edit slide text directly or use the labeled panel. Add, dup
 
 All presentation text and editor controls are in English. Content revision 2 migrates unchanged legacy defaults while retaining browser edits, slide order, and additional slides. Intro fields remain editable and are included in JSON backups.
 
-## Page 4: progressive alignment comparison
+## Page 4: vector motion comparison
 
-The mmLIP alignment comparison is inserted after the mmLIP introduction. Click the diagram, use Reveal next, or use the normal next-slide control to reveal its seven build states. Previous reverses the build before leaving the slide. Reset replays the scene; Original Figure 1 opens the complete source figure. After the final build, Next advances to the RaPhy-AD introduction. Printing reveals the full comparison.
+The comparison is a newly drawn SVG animation based on Figure 1(a,b). Every point, token, model, arrow, embedding-space contour, and annotation is a vector object. No cropped bitmap is used in the scene. The original figure is available separately in the reference dialog.
 
-Scientific source: mmLIP Figure 1(a,b), fetched from the authors' project page at https://mmlip-project.github.io/fig01.png. The original figure is kept unchanged in `dist/assets/mmlip-figure1.png`. The interactive scene preserves the MLP/vision-encoder versus LiDAR-encoder/projector distinction and trainable/frozen states shown there.
+Click the diagram, Reveal next, or the normal next-slide control to advance seven states. Radar circles become square feature tokens and move upward through the vertical encoder stack. Representation points move into a green vision space or a purple projector space. Reverse and Reset animate the state back. Trainable and frozen modules follow Figure 1.
 
-Implementation references: `ScopeFields.vue` and `StageMorph.vue` from https://github.com/almightychang/pytorch-day-korea-2026 supply the step-driven reveal pattern, and `DataFlow.vue` supplies the orthogonal edge-routing construction. These are adapted to the existing dependency-free slide viewer in `dist/alignment.js`; this is a new diagram rather than a copy of the repository's presentation.
+The scene uses a restrained geometric motion language with finite, step-triggered transitions. It retains the deck's white background and DGIST blue. Reduced-motion settings disable animation. The step-driven progression adapts the supplied PyTorch Day example (ScopeFields.vue / StageMorph.vue) at https://github.com/almightychang/pytorch-day-korea-2026.
+
+Scientific reference: mmLIP Figure 1(a,b), https://mmlip-project.github.io/fig01.png.
