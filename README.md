@@ -33,8 +33,10 @@ All presentation text and editor controls are in English. Content revision 2 mig
 
 The comparison is a newly drawn SVG animation based on Figure 1(a,b). Every point, token, model, arrow, embedding-space contour, and annotation is a vector object. No cropped bitmap is used in the scene. The original figure is available separately in the reference dialog.
 
-Click the diagram, Reveal next, or the normal next-slide control to advance seven states. Radar circles become square feature tokens and move upward through the vertical encoder stack. Representation points move into a green vision space or a purple projector space. Reverse and Reset animate the state back. Trainable and frozen modules follow Figure 1.
+Click the diagram, Reveal next, or the normal next-slide control to advance thirteen states: the complete vision pathway first, then the complete projector pathway, followed by the final comparison. Radar circles become square feature tokens and move upward through the vertical encoder stack. Representation points move into a green vision space or a purple projector space. Reverse and Reset animate the state back. Trainable and frozen modules follow Figure 1.
 
 The scene uses a restrained geometric motion language with finite, step-triggered transitions. It retains the deck's white background and DGIST blue. Reduced-motion settings disable animation. The step-driven progression adapts the supplied PyTorch Day example (ScopeFields.vue / StageMorph.vue) at https://github.com/almightychang/pytorch-day-korea-2026.
 
 Scientific reference: mmLIP Figure 1(a,b), https://mmlip-project.github.io/fig01.png.
+
+The radar plot key identifies colored circles as Target and gray squares as Clutter. Hₜ is labeled Text prompt. The vertical LLM-dependent training indicator has an upward triangular arrowhead.
