@@ -1,53 +1,83 @@
-/* Progressive state and opacity transitions adapted from ScopeFields.vue / StageMorph.vue,
-   orthogonal edge routing adapted from DataFlow.vue in:
-   https://github.com/almightychang/pytorch-day-korea-2026
-   Scientific structure: mmLIP Figure 1(a,b), https://mmlip-project.github.io/fig01.png.
-   Rebuilt as an accessible, dependency-free presentation scene. */
+/* Vector motion explainer for mmLIP Figure 1(a,b).
+   All displayed points, tokens, models, spaces, and annotations are SVG objects.
+   The original image is used only by the separate reference dialog.
+   Step-driven progression is adapted from the referenced PyTorch Day deck. */
 (() => {
-  const stages=['Radar and language inputs','Vision encoder pathway','Vision pathway connected to the LLM','Vision-space limitations','LiDAR encoder pathway','Projector pathway connected to the LLM','Comparison complete'];
-  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function arrow(x1,y1,x2,y2,step,vertical=false){
-    const turnX=(x1+x2)/2;
-    const d=vertical?`M ${x1} ${y1} V ${y2}`:(y1===y2?`M ${x1} ${y1} H ${x2}`:`M ${x1} ${y1} H ${turnX} V ${y2} H ${x2}`);
-    return `<path class="scene-reveal flow-edge" data-reveal="${step}" d="${d}" marker-end="url(#alignment-arrow)"/>`;
+  const stages=['Radar observations','Input encoders','Alignment modules','Language-model connection','Mapping into embedding spaces','Radar-specific information at risk','Comparison complete'];
+  const C={ink:'#182a3b',muted:'#6e7e8d',line:'#97a8b7',vision:'#78ad73',visionLight:'#e7f0e1',projector:'#a867ac',projectorLight:'#eee0f0',cream:'#fff3c8',coral:'#df796b',blue:'#418cb6'};
+  const doppler=['#f0c830','#eebd27','#63bfcb','#396cc3','#8a69c5','#d9e2e8'];
+  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const txt=(x,y,t,size=18,extra='')=>`<text x="${x}" y="${y}" font-size="${size}" ${extra}>${t}</text>`;
+  function frost(x,y){return `<g class="frozen-mark" transform="translate(${x} ${y})" aria-label="Frozen"><path d="M-6 0H6M-3-5.2L3 5.2M-3 5.2L3-5.2"/></g>`;}
+  function flame(x,y){return `<g transform="translate(${x} ${y})" aria-label="Trainable"><path d="M0 8C-8 3-5-2-2-5C-2-1 2-1 1-9C10 0 8 6 0 8Z" fill="${C.coral}"/><path d="M0 6C-3 3 0 0 1-2C4 2 4 5 0 6Z" fill="#fff0c6"/></g>`;}
+  function layer(step,body,label=''){return `<g class="motion-layer" data-reveal="${step}"${label?` role="group" aria-label="${escape(label)}"`:''}>${body}</g>`;}
+  function block(x,y,w,h,label,fill,trainable,step){
+    const lines=label.split('|');
+    const labels=lines.map((line,i)=>txt(x+w/2,y+h/2+(i-(lines.length-1)/2)*19+6,line,lines.length>1?17:18,'text-anchor="middle"')).join('');
+    return layer(step,`<rect class="motion-block-fill" x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${fill}"/><rect class="motion-block-border" pathLength="1" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${labels}${trainable?flame(x+w-12,y+h-12):frost(x+w-12,y+h-12)}`,`${label.replace('|',' ')} (${trainable?'trainable':'frozen'})`);
   }
-  const node=(name,state,x,y,w,h,step,extra='')=>`<div class="model-node ${state} scene-reveal ${extra}" data-reveal="${step}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"><strong>${name}</strong>${state?`<small>${state==='trainable'?'Trainable':'Frozen'}</small>`:''}</div>`;
+  function edge(d,step,id,kind=''){return layer(step,`<path class="motion-flow ${kind}" pathLength="1" d="${d}" marker-end="url(#${id}-arrow)"/>`);}
+  function tokenRow(xs,y,colors,step){return layer(step,xs.map((x,i)=>`<rect class="static-token" x="${x-7}" y="${y-7}" width="14" height="14" rx="3" fill="${colors[i%colors.length]}"/>`).join(''),'Feature tokens');}
+  function grid(){
+    let out='';
+    for(let i=0;i<=4;i++){const t=i/4;out+=`<path d="M${65+155*t} ${330+20*t}l-45 35M${65-45*t} ${330+35*t}l155 20"/>`;}
+    return `<g class="motion-ground">${out}<path class="motion-axis" d="M65 330L225 351M65 330L17 367M65 330V257"/>${txt(229,355,'x',12)}${txt(9,377,'y',12)}${txt(61,249,'z',12)}</g>`;
+  }
+  function space(type){
+    const col=type==='vision'?C.vision:C.projector;
+    const d='M37 227C22 196 51 156 97 147C145 132 206 152 213 187C229 228 198 260 154 271C111 284 51 266 37 227Z';
+    const blobs=[1,.77,.54].map((sc,i)=>`<path class="space-contour contour-${i}" d="${d}" transform="translate(126 208) scale(${sc}) translate(-126 -208)" fill="${col}" fill-opacity="${.1+i*.06}" stroke="${col}" stroke-opacity="${.3+i*.15}"/>`).join('');
+    return layer(4,`<g class="embedding-blob">${blobs}</g>${txt(126,143,type==='vision'?'Vision space':'Projector space',17,'text-anchor="middle" class="space-name"')}`,'Embedding-space contours');
+  }
+  function panel(type,id){
+    const vision=type==='vision',accent=vision?C.vision:C.projector;
+    const title=vision?'Vision-based Alignment':'Projector-based Alignment';
+    const label=vision?'Vision Encoder':'Projector';
+    const base=[[88,331],[140,343],[185,331]],dest=[[89,216],[136,195],[167,231]];
+    const pointPaths=base.map(([x,y],i)=>edge(`M${x} ${y}L${dest[i][0]} ${dest[i][1]}`,4,id,'mapping-flow')).join('');
+    const points=base.map(([x,y],i)=>`<g class="space-point" data-space-point="${i}" data-dx="${dest[i][0]-x}" data-dy="${dest[i][1]-y}" style="--delay:${i*90}ms;--map-x:${dest[i][0]-x}px;--map-y:${dest[i][1]-y}px"><circle cx="${x}" cy="${y}" r="7" fill="${doppler[i]}"/><circle class="embedding-point" cx="${x}" cy="${y}" r="7" fill="${accent}"/></g>`).join('');
+    const travelers=doppler.map((col,i)=>`<g class="motion-traveler" data-traveler="${i}" style="--delay:${i*55}ms"><rect x="${302+i*23}" y="374" width="14" height="14" fill="${col}"/><rect class="feature-color" x="${302+i*23}" y="374" width="14" height="14" fill="${accent}"/></g>`).join('');
+    const cues=vision?['Doppler','Intensity','Sparse structure']:['Motion','Geometry bias','Reflection'];
+    const cueText=cues.map((t,i)=>`<g transform="translate(26 ${78+i*21})"><path d="M0-7L8 1M8-7L0 1" class="cue-cross"/>${txt(16,0,t,15)}</g>`).join('');
+    return `<svg class="motion-panel" data-panel="${type}" viewBox="0 0 590 430" role="group" aria-label="${title}, animated radar-to-language mapping" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="${id}-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${C.line}"/></marker></defs>
+      ${txt(295,27,title,23,'text-anchor="middle" class="motion-panel-title"')}
+      ${grid()}${space(type)}${pointPaths}
+      <g class="radar-clutter"><rect x="44" y="339" width="12" height="12" rx="2"/><rect x="169" y="355" width="12" height="12" rx="2"/>${txt(77,383,'clutter',13)}</g>
+      ${points}
+      ${txt(145,409,'Radar measurements',14,'text-anchor="middle" class="motion-muted"')}
+      ${edge('M370 374V344',1,id)}${edge('M370 295V268',2,id)}${edge('M370 215V148',3,id)}
+      ${edge('M515 295V265',2,id)}${edge('M515 220V148',3,id)}${edge('M510 95V74',3,id)}
+      ${block(294,295,146,48,vision?'MLP':'LiDAR|Encoder',vision?'#f9e6e0':'#fff0b3',vision,1)}
+      ${block(294,215,146,48,vision?'Vision|Encoder':'Projector',vision?C.visionLight:C.projectorLight,!vision,2)}
+      ${block(465,220,108,45,'Text|Encoder','#fff5d6',false,2)}
+      ${tokenRow([480,499,518,537,556],174,['#fff1bd'],3)}
+      ${block(260,95,313,49,'Large Language Model',C.cream,false,3)}
+      ${layer(3,`<rect x="470" y="45" width="85" height="28" rx="6" fill="#dceff7"/>${txt(512,64,'Generated text',12,'text-anchor="middle"')}`,'Generated text')}
+      <g class="text-prompt-mark"><rect x="488" y="293" width="55" height="30" rx="7" fill="#fff5d4"/>${txt(515,315,'Hₜ',22,'text-anchor="middle" class="motion-math"')}</g>
+      ${layer(1,doppler.map((col,i)=>`<circle cx="${309+i*23}" cy="381" r="7" fill="${col}"/>`).join(''),'Radar input points')}
+      ${tokenRow([309,332,355,378,401,424],281,doppler,3)}
+      ${travelers}
+      ${txt(367,413,'𝒫',23,'text-anchor="middle" class="motion-math"')}
+      ${layer(5,`<rect x="13" y="55" width="195" height="72" rx="4" fill="${vision?'#edf4e7':'#fff1c6'}"/>${cueText}`,'Radar-specific cues at risk')}
+      ${layer(5,`<path class="training-line" pathLength="1" d="M585 360V100"/>${txt(584,235,'LLM-dependent training',12,'text-anchor="middle" transform="rotate(-90 584 235)" class="training-label"')}`,'LLM-dependent training')}
+      <g class="motion-legend">${flame(302,422)}${txt(315,427,'Trainable',11)}${frost(393,422)}${txt(406,427,'Frozen',11)}</g>
+    </svg>`;
+  }
   function render(s,editable){
-    let edges='';
-    // Same path construction as the reference DataFlow component: horizontal runs with an optional orthogonal turn.
-    [[142,180,253,180,1],[350,180,390,180,1],[545,180,615,180,2],[142,180,192,480,4],[350,480,390,480,5],[545,480,615,480,5],[545,298,690,234,2],[545,598,690,534,5],[800,180,846,180,2],[800,480,846,480,5]].forEach(a=>edges+=arrow(...a));
-    edges+='<path class="scene-reveal flow-edge text-edge" data-reveal="2" d="M 142 602 H 178 V 298 H 390" marker-end="url(#alignment-arrow)"/><path class="scene-reveal flow-edge text-edge" data-reveal="5" d="M 142 602 H 390" marker-end="url(#alignment-arrow)"/>';
+    const id=`motion-${s.id.replace(/[^a-z0-9-]/gi,'')}`;
     return `<div class="alignment-heading">${editable('title',s.title,'h1','alignment-title')}${editable('subtitle',s.subtitle,'p','alignment-subtitle')}</div>
-      <div class="alignment-viewport"><div class="alignment-canvas" role="group" aria-label="Progressive comparison of vision-based and projector-based radar alignment">
-        <svg class="flow-connections" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="alignment-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#46566b"/></marker></defs>${edges}</svg>
-        <div class="input-cluster"><div class="radar-crop"><img src="assets/mmlip-figure1.png" alt="Radar point cloud with Doppler values and clutter, from Figure 1"></div><strong>Radar point cloud</strong><small>Range, motion, reflections</small></div>
-        <div class="prompt-input"><span>Text prompt</span><p>Describe the action<br>in the point cloud.</p></div>
-        <h2 class="pathway-title vision-title scene-reveal" data-reveal="1">Vision-based Alignment</h2>
-        ${node('MLP','trainable',25.3,19,9.7,13.5,1)}
-        ${node('Vision<br>Encoder','frozen',39,19,15.5,13.5,1)}
-        ${node('LLM','frozen',61.5,17,18.5,17,2)}
-        ${node('Text Encoder','frozen',39,37,15.5,11,2,'text-model')}
-        
-        <div class="language-output vision-output scene-reveal" data-reveal="2"><span>Caption / QA</span></div>
-        <div class="constraint vision-constraint scene-reveal" data-reveal="3"><strong>Vision space</strong><p>Radar cues at risk: Doppler, intensity, sparse structure</p></div>
-        <h2 class="pathway-title projector-title scene-reveal" data-reveal="4">Projector-based Alignment</h2>
-        ${node('LiDAR<br>Encoder','frozen',19.2,62,15.8,13.5,4)}
-        ${node('Projector','trainable',39,62,15.5,13.5,5)}
-        ${node('LLM','frozen',61.5,60,18.5,17,5)}
-        ${node('Text Encoder','frozen',39,80,15.5,11,5,'text-model')}
-        
-        <div class="language-output projector-output scene-reveal" data-reveal="5"><span>Caption / QA</span></div>
-        <div class="constraint projector-constraint scene-reveal" data-reveal="6"><strong>Projector space</strong><p>Motion, geometry bias, reflection</p></div>
-        <div class="llm-training vision-training scene-reveal" data-reveal="3">LLM-dependent training</div>
-        <div class="llm-training projector-training scene-reveal" data-reveal="6">LLM-dependent training</div>
-        <div class="lane-separator scene-reveal" data-reveal="4"></div>
-      </div>
+      <div class="alignment-viewport motion-viewport"><div class="alignment-canvas motion-comparison" role="group" aria-label="Vector motion comparison of radar alignment approaches">${panel('vision',id+'-v')}${panel('projector',id+'-p')}</div></div>
       <div class="alignment-takeaway scene-reveal" data-reveal="6">${editable('body',s.body,'p')}</div>
       <div class="alignment-tools"><button class="scene-button" data-scene-reset>Reset</button><span class="scene-state" aria-live="polite"></span><button class="scene-button scene-advance" data-scene-next>Reveal next</button><button class="scene-button original-figure" data-original-figure>Original Figure 1</button></div>`;
   }
   function update(el,step,editing){
-    el.dataset.build=String(step);
-    el.querySelectorAll('[data-reveal]').forEach(n=>{const visible=editing||Number(n.dataset.reveal)<=step;n.classList.toggle('revealed',visible);n.setAttribute('aria-hidden',String(!visible));});
+    const displayStep=editing?6:step;
+    el.dataset.build=String(displayStep);
+    el.querySelectorAll('[data-reveal]').forEach(n=>{const show=Number(n.dataset.reveal)<=displayStep;n.classList.toggle('revealed',show);n.setAttribute('aria-hidden',String(!show));});
+    const offsets=[0,-25,-106,-214,-214,-214,-214];
+    el.querySelectorAll('[data-traveler]').forEach(n=>{n.style.transform=`translateY(${offsets[displayStep]}px)`;n.classList.toggle('is-token',displayStep>0);n.classList.toggle('is-embedded',displayStep>=4);});
+    el.querySelectorAll('[data-space-point]').forEach(n=>{n.style.transform=displayStep>=4?`translate(${n.dataset.dx}px,${n.dataset.dy}px)`:'translate(0px,0px)';n.classList.toggle('mapped',displayStep>=4);});
     const count=el.querySelector('.scene-state');if(count){count.innerHTML=`<span>${step+1} / ${stages.length}</span><span class="build-description"> · ${stages[step]}</span>`;count.setAttribute('aria-label',`${step+1} of ${stages.length}: ${stages[step]}`);}
     const next=el.querySelector('[data-scene-next]');if(next){next.disabled=editing;next.textContent=step===stages.length-1?'Next slide':'Reveal next';}
   }
