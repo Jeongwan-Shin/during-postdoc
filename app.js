@@ -4,7 +4,7 @@
   const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const clone=x=>JSON.parse(JSON.stringify(x));
   const KEY='during-postdoc-editor-v1';
-  const textFields=['chapter','eyebrow','number','title','subtitle','body','note','presenter','affiliation','sourceUrl','sourceLabel','sourceId','imageAlt','context','gap','idea'];
+  const textFields=['chapter','eyebrow','number','title','subtitle','body','note','presenter','affiliation','sourceUrl','sourceLabel','sourceId','imageAlt','context','gap','idea','contextLabel'];
   const kinds=['cover','contents','research','section','content','intro'];
   function normalize(data){
     if(!data||data.schema!==1||!Array.isArray(data.slides)||!data.slides.length||data.slides.length>100)throw Error('This is not a supported presentation backup.');
@@ -22,7 +22,8 @@
   function migrate(data){
     const restored=normalize(data);
     if((data.contentRevision||1)>=window.POSTDOC_CONTENT_REVISION)return restored;
-    const previous=new Map(window.POSTDOC_PREVIOUS_SLIDES.map(s=>[s.id,s]));
+    const priorDefaults=data.contentRevision===2?window.POSTDOC_REVISION_2_SLIDES:window.POSTDOC_PREVIOUS_SLIDES;
+    const previous=new Map(priorDefaults.map(s=>[s.id,s]));
     const defaults=new Map(window.POSTDOC_SLIDES.map(s=>[s.id,s]));
     for(const slide of restored){
       const before=previous.get(slide.id),after=defaults.get(slide.id);
@@ -45,7 +46,7 @@
     let head=editable('eyebrow',s.eyebrow,'p','eyebrow');
     if(s.kind==='contents')return head+editable('title',s.title,'h1','content-heading')+`<div class="contents-list">${slides.map((t,i)=>({t,i})).filter(({t})=>t.number).map(({t,i})=>`<button class="contents-row" data-goto="${i+1}"><span class="contents-num">${safe(t.number)}</span><span class="contents-copy"><strong>${safe(t.title.replace(/\n/g,' '))}</strong><small>${safe(t.subtitle)}</small></span><span class="contents-page">${pad(i+1)}</span></button>`).join('')}</div>`;
     const hasContent=!!(s.body?.trim()||s.image),url=sourceLink(s);
-    if(s.kind==='intro')return head+`<div class="intro-content">${editable('title',s.title,'h1','intro-title')}${editable('subtitle',s.subtitle,'p','intro-paper-title')}<div class="intro-rows">${[['context','Motivation'],['gap','Research gap'],['idea','Core idea']].map(([key,label])=>`<div class="intro-row"><h2>${label}</h2>${editable(key,s[key],'p','intro-copy')}</div>`).join('')}</div></div>${s.note?editable('note',s.note,'p','pending-note'):''}${url?`<a class="intro-source" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${safe(s.sourceLabel||'View source')}</a>`:''}`;
+    if(s.kind==='intro')return head+`<div class="intro-content">${editable('title',s.title,'h1','intro-title')}${editable('subtitle',s.subtitle,'p','intro-paper-title')}<div class="intro-rows">${[['context',s.contextLabel||'Motivation'],['gap','Research gap'],['idea','Core idea']].map(([key,label])=>`<div class="intro-row"><h2>${label}</h2>${editable(key,s[key],'p','intro-copy')}</div>`).join('')}</div></div>${s.note?editable('note',s.note,'p','pending-note'):''}${url?`<a class="intro-source" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${safe(s.sourceLabel||'View source')}</a>`:''}`;
     if(hasContent||s.kind==='content')return head+`<div class="filled-content">${editable('title',s.title,'h1','filled-title')}${s.subtitle?editable('subtitle',s.subtitle,'p','filled-subtitle'):''}<div class="content-composition ${s.image?'with-image':''}">${editable('body',s.body,'div','body-copy')}${s.image?`<figure class="slide-figure"><img src="${s.image}" alt="${safe(s.imageAlt||'Slide image')}"></figure>`:''}</div></div>${s.note?editable('note',s.note,'p','pending-note'):''}${url?`<a class="content-source" href="${safe(url)}" target="_blank" rel="noopener noreferrer">${safe(s.sourceLabel||'View source')}</a>`:''}`;
     return head+`<div class="${s.kind==='research'?'research-main':'section-main'}">${editable('number',s.number,'p','section-index')}${editable('title',s.title,'h1')}${editable('subtitle',s.subtitle,'p','section-english')}</div>${url?`<div class="paper-source"><span class="source-label">SOURCE PAPER</span><a href="${safe(url)}" target="_blank" rel="noopener noreferrer">${safe(s.sourceLabel||'View source')}</a><span class="paper-id">${safe(s.sourceId)}</span></div>`:''}${editable('note',s.note,'p','pending-note')}`;
   }
@@ -63,7 +64,7 @@
   const labels={title:'Title',subtitle:'Subtitle',body:'Body',eyebrow:'Section label',number:'Section number',note:'Footer note',presenter:'Presenter',affiliation:'Affiliation',sourceLabel:'Source label',sourceUrl:'Source URL',sourceId:'Paper ID',imageAlt:'Image description',context:'Motivation',gap:'Research gap',idea:'Core idea'};
   function editorFields(){
     const s=slides[current];const fields=s.kind==='cover'?['title','subtitle','presenter','affiliation']:s.kind==='contents'?['title','eyebrow']:['title','subtitle','eyebrow',...(s.number?['number']:[]),...(s.kind==='intro'?['context','gap','idea']:['body']),'note','sourceLabel','sourceUrl',...(s.image?['imageAlt']:[])];
-    $('editor-fields').innerHTML=fields.map(k=>`<label class="editor-label" for="field-${k}">${labels[k]}</label>${['title','body','affiliation','context','gap','idea'].includes(k)?`<textarea class="editor-input ${k==='body'?'body-input':''}" id="field-${k}" data-model-field="${k}" rows="${k==='body'?6:2}">${safe(s[k]||'')}</textarea>`:`<input class="editor-input" id="field-${k}" data-model-field="${k}" type="${k==='sourceUrl'?'url':'text'}" value="${safe(s[k]||'')}">`}`).join('');
+    $('editor-fields').innerHTML=fields.map(k=>`<label class="editor-label" for="field-${k}">${k==='context'?(s.contextLabel||labels[k]):labels[k]}</label>${['title','body','affiliation','context','gap','idea'].includes(k)?`<textarea class="editor-input ${k==='body'?'body-input':''}" id="field-${k}" data-model-field="${k}" rows="${k==='body'?6:2}">${safe(s[k]||'')}</textarea>`:`<input class="editor-input" id="field-${k}" data-model-field="${k}" type="${k==='sourceUrl'?'url':'text'}" value="${safe(s[k]||'')}">`}`).join('');
     $('edit-slide').value=String(current);$('image-controls').hidden=['cover','contents','intro'].includes(s.kind);$('remove-image').hidden=!s.image;$('image-upload').value='';$('move-earlier').disabled=current===0;$('move-later').disabled=current===slides.length-1;$('delete-slide').disabled=slides.length===1;$('undo').disabled=!history.length;
   }
   function setEditing(on){editing=on;document.body.classList.toggle('editing',on);$('editor').hidden=!on;$('edit-button').setAttribute('aria-pressed',String(on));$('edit-button').textContent=on?'Editing':'Edit';if(!on)persist();build();if(innerWidth<=700){if(on)$('editor').scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});}if(on&&loadError){notify(loadError);loadError='';}}
