@@ -1,43 +1,43 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#064b91">
-  <meta name="description" content="Jeongwan Shin의 During PostDoc. 박사후연구, 외부 세미나에서의 생각, 앞으로의 연구 계획을 담는 반응형 발표 자료.">
+  <meta name="description" content="During PostDoc by Jeongwan Shin. A responsive presentation of postdoctoral research, seminar reflections, and future research plans.">
   <title>During PostDoc · Jeongwan Shin</title>
   <link rel="icon" href="assets/dgist.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="shell">
-    <header class="app-header"><a class="presentation-name" href="#/1">During PostDoc</a><span class="header-separator"></span><span class="header-context">Jeongwan Shin</span><button id="edit-button" class="quiet-button text-button edit-toggle" aria-pressed="false" title="편집 모드 (E)">편집</button><button class="quiet-button help-button" id="help-button" aria-label="키보드 단축키 안내" title="키보드 단축키 (?)">?</button></header>
-    <main id="deck" class="deck" aria-label="During PostDoc 슬라이드">
+    <header class="app-header"><a class="presentation-name" href="#/1">During PostDoc</a><span class="header-separator"></span><span class="header-context">Jeongwan Shin</span><button id="edit-button" class="quiet-button text-button edit-toggle" aria-pressed="false" title="Edit mode (E)">Edit</button><button class="quiet-button help-button" id="help-button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button></header>
+    <main id="deck" class="deck" aria-label="During PostDoc slides">
       <div class="slides" id="slides"></div>
     </main>
-    <footer class="controls" aria-label="발표 도구">
-      <div class="control-left"><button id="overview-button" class="quiet-button text-button" title="목차 (O)"><span class="grid-icon" aria-hidden="true">▦</span> 목차</button><span id="chapter-label" class="chapter-label">소개</span></div>
-      <div class="navigation"><button id="prev" class="quiet-button nav-button" aria-label="이전 슬라이드" title="이전 슬라이드 (←)">‹</button><span id="counter" class="counter" aria-live="polite" aria-atomic="true">01 / 06</span><button id="next" class="quiet-button nav-button" aria-label="다음 슬라이드" title="다음 슬라이드 (→)">›</button></div>
-      <div class="control-right"><button id="fullscreen-button" class="quiet-button text-button" title="전체 화면 (F)"><span aria-hidden="true">⛶</span><span class="desktop-label">전체 화면</span></button></div>
+    <footer class="controls" aria-label="Presentation tools">
+      <div class="control-left"><button id="overview-button" class="quiet-button text-button" title="Contents (O)"><span class="grid-icon" aria-hidden="true">▦</span> Contents</button><span id="chapter-label" class="chapter-label">Introduction</span></div>
+      <div class="navigation"><button id="prev" class="quiet-button nav-button" aria-label="Previous slide" title="Previous slide (←)">‹</button><span id="counter" class="counter" aria-live="polite" aria-atomic="true">01 / 06</span><button id="next" class="quiet-button nav-button" aria-label="Next slide" title="Next slide (→)">›</button></div>
+      <div class="control-right"><button id="fullscreen-button" class="quiet-button text-button" title="Fullscreen (F)"><span aria-hidden="true">⛶</span><span class="desktop-label">Fullscreen</span></button></div>
       <div class="progress-track" aria-hidden="true"><span id="progress"></span></div>
     </footer>
-    <p class="keyboard-hint">방향키로 이동 <span>·</span> O 목차 <span>·</span> F 전체 화면</p>
+    <p class="keyboard-hint">Navigate with arrow keys <span>·</span> O Contents <span>·</span> F Fullscreen</p>
   </div>
-  <dialog id="overview" aria-labelledby="overview-heading"><div class="dialog-top"><div><p class="dialog-eyebrow">DURING POSTDOC</p><h2 id="overview-heading">슬라이드 목차</h2></div><button class="quiet-button close-button" data-close="overview" aria-label="목차 닫기">×</button></div><div id="overview-list" class="overview-list"></div></dialog>
-  <dialog id="help" aria-labelledby="help-heading"><div class="dialog-top"><h2 id="help-heading">발표 도구</h2><button class="quiet-button close-button" data-close="help" aria-label="안내 닫기">×</button></div><dl class="shortcut-list"><div><dt>다음 슬라이드</dt><dd><kbd>→</kbd> <kbd>Space</kbd></dd></div><div><dt>이전 슬라이드</dt><dd><kbd>←</kbd></dd></div><div><dt>처음 / 마지막</dt><dd><kbd>Home</kbd> <kbd>End</kbd></dd></div><div><dt>목차</dt><dd><kbd>O</kbd></dd></div><div><dt>전체 화면</dt><dd><kbd>F</kbd></dd></div><div><dt>전체 슬라이드 인쇄</dt><dd><kbd>P</kbd></dd></div><div><dt>안내 닫기</dt><dd><kbd>Esc</kbd></dd></div></dl><p class="help-note">휴대폰에서는 화면을 좌우로 밀어 슬라이드를 넘길 수 있습니다.</p><button id="print-button" class="action-button">전체 슬라이드 인쇄</button></dialog>
-  <aside id="editor" class="editor-panel" aria-label="슬라이드 편집" hidden>
-    <div class="editor-heading"><div><p class="dialog-eyebrow">DURING POSTDOC</p><h2>슬라이드 편집</h2></div><button id="done-editing" class="action-button">편집 완료</button></div>
-    <p class="editor-intro">슬라이드의 글자를 눌러 수정하거나 아래에 입력하세요.</p>
-    <p id="save-status" class="save-status" role="status">이 브라우저에 자동 저장됩니다</p>
-    <div class="editor-toolbar"><button id="add-slide" class="editor-button">슬라이드 추가</button><button id="duplicate-slide" class="editor-button">복제</button><button id="undo" class="editor-button" title="실행 취소">실행 취소</button></div>
-    <label class="editor-label" for="edit-slide">현재 슬라이드</label><select id="edit-slide" class="editor-input"></select>
-    <div class="slide-order"><button id="move-earlier" class="editor-button">앞으로 이동</button><button id="move-later" class="editor-button">뒤로 이동</button></div>
+  <dialog id="overview" aria-labelledby="overview-heading"><div class="dialog-top"><div><p class="dialog-eyebrow">DURING POSTDOC</p><h2 id="overview-heading">Slide contents</h2></div><button class="quiet-button close-button" data-close="overview" aria-label="Close contents">×</button></div><div id="overview-list" class="overview-list"></div></dialog>
+  <dialog id="help" aria-labelledby="help-heading"><div class="dialog-top"><h2 id="help-heading">Presentation tools</h2><button class="quiet-button close-button" data-close="help" aria-label="Close help">×</button></div><dl class="shortcut-list"><div><dt>Next slide</dt><dd><kbd>→</kbd> <kbd>Space</kbd></dd></div><div><dt>Previous slide</dt><dd><kbd>←</kbd></dd></div><div><dt>First / last slide</dt><dd><kbd>Home</kbd> <kbd>End</kbd></dd></div><div><dt>Contents</dt><dd><kbd>O</kbd></dd></div><div><dt>Fullscreen</dt><dd><kbd>F</kbd></dd></div><div><dt>Print all slides</dt><dd><kbd>P</kbd></dd></div><div><dt>Close help</dt><dd><kbd>Esc</kbd></dd></div></dl><p class="help-note">On your phone, swipe left or right to change slides.</p><button id="print-button" class="action-button">Print all slides</button></dialog>
+  <aside id="editor" class="editor-panel" aria-label="Slide editor" hidden>
+    <div class="editor-heading"><div><p class="dialog-eyebrow">DURING POSTDOC</p><h2>Slide editor</h2></div><button id="done-editing" class="action-button">Done editing</button></div>
+    <p class="editor-intro">Click text on the slide to edit it, or use the fields below.</p>
+    <p id="save-status" class="save-status" role="status">Changes save automatically in this browser</p>
+    <div class="editor-toolbar"><button id="add-slide" class="editor-button">Add slide</button><button id="duplicate-slide" class="editor-button">Duplicate</button><button id="undo" class="editor-button" title="Undo">Undo</button></div>
+    <label class="editor-label" for="edit-slide">Current slide</label><select id="edit-slide" class="editor-input"></select>
+    <div class="slide-order"><button id="move-earlier" class="editor-button">Move earlier</button><button id="move-later" class="editor-button">Move later</button></div>
     <div id="editor-fields"></div>
-    <div id="image-controls"><label class="editor-label" for="image-upload">이미지</label><input id="image-upload" type="file" accept="image/png,image/jpeg,image/webp" class="editor-input"><p class="field-hint">PNG, JPG, WebP · 최대 1.5 MB</p><button id="remove-image" class="editor-button" hidden>이미지 제거</button></div>
-    <div class="editor-backup"><h3>저장과 백업</h3><p>수정 내용은 현재 브라우저에 저장됩니다. 다른 기기에서 이어서 작업하려면 백업 파일을 이용하세요.</p><div class="backup-actions"><button id="export-deck" class="editor-button">백업 파일 저장</button><button id="import-deck" class="editor-button">백업 불러오기</button></div><input id="backup-upload" type="file" accept="application/json,.json" hidden></div>
-    <button id="delete-slide" class="editor-button danger-button">이 슬라이드 삭제</button>
+    <div id="image-controls"><label class="editor-label" for="image-upload">Image</label><button id="choose-image" class="editor-button">Choose image</button><input id="image-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden><p class="field-hint">PNG, JPG, WebP · Up to 1.5 MB</p><button id="remove-image" class="editor-button" hidden>Remove image</button></div>
+    <div class="editor-backup"><h3>Save and backup</h3><p>Changes are saved in this browser. Export a backup to continue on another device.</p><div class="backup-actions"><button id="export-deck" class="editor-button">Export backup</button><button id="import-deck" class="editor-button">Import backup</button></div><input id="backup-upload" type="file" accept="application/json,.json" hidden></div>
+    <button id="delete-slide" class="editor-button danger-button">Delete this slide</button>
   </aside>
-  <dialog id="confirm-edit" aria-labelledby="confirm-heading"><div class="dialog-top"><h2 id="confirm-heading">변경 확인</h2><button class="quiet-button close-button" data-close="confirm-edit" aria-label="확인 창 닫기">×</button></div><p id="confirm-message" class="confirm-message"></p><div class="confirm-actions"><button id="confirm-cancel" class="editor-button">취소</button><button id="confirm-accept" class="action-button">계속</button></div></dialog>
+  <dialog id="confirm-edit" aria-labelledby="confirm-heading"><div class="dialog-top"><h2 id="confirm-heading">Confirm changes</h2><button class="quiet-button close-button" data-close="confirm-edit" aria-label="Close confirmation">×</button></div><p id="confirm-message" class="confirm-message"></p><div class="confirm-actions"><button id="confirm-cancel" class="editor-button">Cancel</button><button id="confirm-accept" class="action-button">Continue</button></div></dialog>
   <div id="editor-toast" class="editor-toast" role="status" hidden></div>
   <div id="announcement" role="status" class="sr-only"></div>
   <script src="slides.js"></script><script src="app.js"></script>

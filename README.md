@@ -11,7 +11,7 @@ A responsive, static presentation for Jeongwan Shin, DGIST Intelligent Radio Sen
 5. Reflections on recent external seminars (heading only)
 6. Future research plans (heading only)
 
-The two research sections are source-linked chapter openings, awaiting readable PDFs. OpenReview required browser verification during preparation, so no paper title, method, claim, or result has been invented. The provided reference PDF is used solely for design and presenter affiliation.
+The two research sections are introductions to mmLIP and RaPhy-AD, based on the abstracts and opening Introduction text visible in the user-opened OpenReview PDF tabs. Each explains the motivation, research gap, and core idea. The design reference is used solely for styling and presenter affiliation.
 
 ## Editing
 
@@ -25,4 +25,6 @@ White background, black text, DGIST blue (#064b91), blue footer bar, original la
 
 ## Browser editor
 
-Click 편집 (or E) to edit slide text directly or use the labeled panel. Add, duplicate, reorder, delete, undo, and add PNG/JPEG/WebP images (up to 1.5 MB each). Changes save automatically in this browser's local storage. They are not synchronized to the hosted source or other devices. Export a JSON backup and import it on another device to continue. Closing the editor restores presentation mode. The original source content remains in `dist/slides.js`.
+Click Edit (or E) to edit slide text directly or use the labeled panel. Add, duplicate, reorder, delete, undo, and add PNG/JPEG/WebP images (up to 1.5 MB each). Changes save automatically in this browser's local storage. They are not synchronized to the hosted source or other devices. Export a JSON backup and import it on another device to continue. Closing the editor restores presentation mode. The original source content remains in `dist/slides.js`.
+
+All presentation text and editor controls are in English. Content revision 2 migrates unchanged legacy defaults while retaining browser edits, slide order, and additional slides. Intro fields remain editable and are included in JSON backups.
