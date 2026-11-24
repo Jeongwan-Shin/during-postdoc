@@ -156,3 +156,7 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-dreams'),{subtitle:''
 window.POSTDOC_REVISION_45_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 46;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-dreams'),{eyebrow:'NVIDIA · COSMOS 3 · SYNTHETIC SCENES',title:'Cosmos 3',body:'',note:'Original NVIDIA GIFs in the requested order: Figure 9 Warehouse Operations Scenes, Figure 7 Digital Human Scenes, Figure 2 generated warehouse safety video. Click to switch examples.',sourceUrl:'https://developer.nvidia.com/ko-kr/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/',sourceLabel:'NVIDIA Cosmos 3 technical blog'});
+
+window.POSTDOC_REVISION_46_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 47;
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='nvidia-dreams')+1,0,{id:'raphy-closed-loop-research',kind:'vla',chapter:'NVIDIA',eyebrow:'NVIDIA → RAPHY · RESEARCH DIRECTION',title:'What can we build with these tools?',subtitle:'',body:'Proposed radar-based closed-loop research pipeline',sceneKey:'nv-raphy-pipeline',note:'Wide vector pipeline with hover, keyboard-focus and touch previews from the supplied image. NuRec and Cosmos-Dreams provide reconstruction and visual scenario generation; custom integration connects generated scenarios to sensor simulation. RaPhy planning returns through a vehicle controller.',references:''});
