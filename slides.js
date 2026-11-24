@@ -164,3 +164,7 @@ window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='nvidia-d
 window.POSTDOC_REVISION_47_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 48;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-closed-loop-research'),{note:'Wide proposed pipeline: Cosmos-Dreams scenarios enter NuRec through custom reconstruction. NuRec outputs both real (blue) and generated (purple) scene reconstructions to Isaac Sim. Closed-loop rollouts and rewards feed additional RL training, with updated model weights returning to RaPhy-AD. Six interactive image previews.'});
+
+window.POSTDOC_REVISION_48_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 49;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-closed-loop-research'),{note:'Proposed pipeline: Isaac Sim sends measured Simulation Error directly to RL Training. Evaluation errors define rewards for policy updates; updated weights return to RaPhy-AD. The trajectory/control feedback loop remains separate.'});
