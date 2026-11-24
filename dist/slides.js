@@ -115,3 +115,7 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='seminars'),{title:'Why Real 
 window.POSTDOC_REVISION_35_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 36;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='seminars'),{title:'Real → Sim → Real',subtitle:'From real-world collection to scalable synthetic experience',eyebrow:'NVIDIA · THE DATA CHALLENGE',note:'User-supplied photos; CARLA, Waymo and NVIDIA illustrative examples',body:'Collect real-world data, expand experience in simulation, generate long-tail scenarios, and bridge the visual domain gap for model training.'});
+
+window.POSTDOC_REVISION_36_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 37;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-nurec'),{title:'NuRec + OpenUSD, one step at a time',subtitle:'Reconstruct appearance. Compose the scene. Run it in simulation.',body:'NuRec reconstructs and renders scene appearance from real sensor data. OpenUSD describes and composes reusable scene content. A simulator adds physical behavior and runs the robot.',note:'Step-by-step vector schematic based on NVIDIA and OpenUSD documentation; official reconstructed-room GIF.'});
