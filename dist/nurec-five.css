@@ -10,3 +10,6 @@
 
 /* All five stages stay connected from the first explanation onward. */
 .nf-pipe-title{font-size:22px}.nf-pipe-detail{font-size:18px}.nf-pipe-number{font-size:22px}.nf-layout{height:33.3cqw}@media(max-width:700px) and (orientation:portrait){.nf-layout{height:auto}.nf-pipeline-mode .nf-visual{height:260px;overflow-x:auto}.nf-pipeline-svg{min-width:650px;height:260px}}
+
+/* Reference layout: dark four-block NuRec diagram with NVIDIA-green focus. */
+.nf-pipe-panel{fill:#0e100e;stroke:#333b32;stroke-width:1.2}.nf-pipe-node rect{fill:#121412;stroke:#7d847b;stroke-width:2.2}.nf-pipe-title{font-size:28px;fill:#eee;font-weight:700}.nf-pipe-detail{font-size:22px;fill:#e3e6e1}.nf-pipe-node[data-nf-pipe-step="3"] rect,.nf-pipe-node[data-nf-pipe-step="4"] rect{stroke:#4f6d25}.nf-pipe-node.nf-pipe-active rect{fill:#1a2410;stroke:#76b900;stroke-width:2.8}.nf-pipe-node.nf-pipe-active .nf-pipe-title{fill:#f4f8ee}.nf-pipe-bracket{fill:none;stroke:#76b900;stroke-width:3}.nf-pipe-group-title{fill:#76b900;font-size:31px;font-weight:700}.nf-copy{border-left-color:#a6c67b}.nf-kicker{color:#638f28}.nf-copy h2{color:#315b1d}
