@@ -123,3 +123,7 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-nurec'),{title:'NuRec
 window.POSTDOC_REVISION_37_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 38;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-nurec'),{note:'Official NVIDIA OpenUSD diagrams, SimReady asset images, original reconstruction and robotics GIFs, and an embedded NuRec Isaac Sim setup tutorial.'});
+
+window.POSTDOC_REVISION_38_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 39;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-nurec'),{eyebrow:'NVIDIA · NuRec',title:'NuRec: from recordings to a 3D scene',subtitle:'Watch the result, then unpack the five steps.',body:'Raw input → Convert to NCore V4 → Validate → Reconstruct → Render',note:'Requested video excerpt 0:21–0:58, followed by five vector reconstruction steps.',sourceUrl:'https://www.youtube.com/watch?v=e3dfXj6ATA0&t=21s',sourceLabel:'NuRec video excerpt · 0:21–0:58'});
