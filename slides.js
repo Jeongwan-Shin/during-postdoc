@@ -131,3 +131,7 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-nurec'),{eyebrow:'NVI
 window.POSTDOC_REVISION_39_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 40;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-nurec'),{subtitle:'Watch the result, then follow the four-stage pipeline.',body:'Real Data → NCore → Reconstruct → Render',note:'Video excerpt 0:21–0:58, followed by a four-block pipeline with NVIDIA-green step emphasis.'});
+
+window.POSTDOC_REVISION_40_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 41;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-isaac'),{eyebrow:'NVIDIA · NuRec → ISAAC SIM → RAPHY',title:'From NuRec scenes to RaPhy closed-loop tests',subtitle:'Isaac Sim makes the reconstructed world interactive.',body:'Reconstruct a 3D environment with NuRec, add physics and sensors in Isaac Sim, and connect RaPhy for proposed radar-based closed-loop evaluation.',note:'Proposed RaPhy integration: camera, radar and ego-state observations → physical reasoning and trajectory → controller → new observations. Configure collision geometry and radar sensor materials; validate simulated radar against real measurements.',sourceUrl:'https://developer.nvidia.com/blog/reconstruct-a-scene-in-nvidia-isaac-sim-using-only-a-smartphone/',sourceLabel:'NVIDIA NuRec → Isaac Sim',references:''});
