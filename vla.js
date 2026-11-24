@@ -53,3 +53,9 @@
  document.addEventListener('click',e=>{const n=e.target.closest('[data-vla-media]');if(!n)return;const root=n.closest('.vla-media-block'),video=n.dataset.vlaMedia==='video',v=root.querySelector('video');root.querySelector('[data-vla-photo]').hidden=video;v.hidden=!video;if(!video)v.pause();root.querySelectorAll('[data-vla-media]').forEach(b=>b.setAttribute('aria-pressed',String(b===n)));});
  window.addEventListener('hashchange',()=>document.querySelectorAll('.vla-media-block video').forEach(v=>{if(!v.closest('.slide')?.classList.contains('active'))v.pause();}));
 })();
+
+/* Question-only transition from research outlook to other domains. */
+window.VLA_SCENES['cross-domain-question']={
+ render:(s,edit)=>`<div class="cross-domain-question-main">${edit('title',s.title,'h1')}${edit('subtitle',s.subtitle,'p')}</div>`,
+ maxStep:0,update:()=>{}
+};
