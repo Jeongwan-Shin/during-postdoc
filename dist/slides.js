@@ -139,3 +139,7 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-isaac'),{eyebrow:'NVI
 window.POSTDOC_REVISION_41_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 42;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-isaac'),{title:'From NuRec reconstruction to RaPhy simulation',subtitle:'Build simulation on the reconstructed environment, then close the loop.',body:'Real-world Data → NuRec reconstruction → Isaac Sim simulation layer → Sensor observations → RaPhy-AD → Vehicle Controller → Closed-loop feedback',note:'Layered vector pipeline with Isaac Sim above the NuRec reconstruction foundation. Six step highlights and a changing explanation on the right. RaPhy integration is a proposed research direction.'});
+
+window.POSTDOC_REVISION_42_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 43;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-isaac'),{subtitle:'Reconstruct the world, simulate it, then close the loop with RaPhy.',note:'Original two-stage reference layout: Real-world Data → NuRec above, Isaac Sim → RaPhy-AD and Vehicle Controller below. No Digital Scene box. NuRec connects directly to Isaac Sim. Moving dotted arrows show data and feedback flow; six sequential explanations on the right.'});
