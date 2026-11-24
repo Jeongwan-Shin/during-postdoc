@@ -176,3 +176,7 @@ window.POSTDOC_SLIDES = window.POSTDOC_SLIDES.filter(s=>!['nvidia-alpasim','nvid
 window.POSTDOC_REVISION_50_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 51;
 window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='nvidia-isaac')+1,0,{id:'nvidia-personal-experiments',kind:'vla',chapter:'NVIDIA',eyebrow:'',title:'My driving experiments',subtitle:'',body:'',sceneKey:'nv-personal-experiments',note:'Three original user-provided experiment videos in attachment order. One video per click or arrow-key reveal. No visible title, captions, slide branding or step counter. Each clip loops silently; video pauses when leaving the slide.',references:''});
+
+window.POSTDOC_REVISION_51_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 52;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-personal-experiments'),{note:'Three original experiment videos shown simultaneously, left, center and right, within the standard slide body. Original slide header, DGIST branding and footer are retained. No added title or descriptions. Silent looping playback pauses when leaving the slide.'});
