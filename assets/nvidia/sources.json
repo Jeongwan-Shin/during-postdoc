@@ -23,6 +23,9 @@
       "end_seconds": 86,
       "transformation": "Silent looping GIF, 960×540, 12 fps"
     },
-    "cosmos-dreams-wind.mp4": "https://research.nvidia.com/labs/sil/projects/omnidreams-blog/wind.mp4"
+    "cosmos-dreams-wind.mp4": "https://research.nvidia.com/labs/sil/projects/omnidreams-blog/wind.mp4",
+    "cosmos3-warehouse.gif": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/05/Warehouse-Operations.gif",
+    "cosmos3-human.gif": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/05/Human-Dataset.gif",
+    "cosmos3-safety.gif": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/05/Fire.gif"
   }
 }
