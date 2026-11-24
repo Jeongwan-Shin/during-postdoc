@@ -83,3 +83,7 @@ window.POSTDOC_CONTENT_REVISION = 30;
 window.POSTDOC_REVISION_30_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 31;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='cross-domain-question'),{subtitle:'Which research ideas and technologies\ncan we use?',body:'Let’s find out.'});
+
+window.POSTDOC_REVISION_31_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 32;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='cross-domain-question'),{context:'NVIDIA AI Day Seoul',gap:'Upstage Solar Day',idea:'PyTorch Day Korea'});
