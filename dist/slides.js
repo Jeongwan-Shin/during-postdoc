@@ -180,3 +180,7 @@ window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='nvidia-i
 window.POSTDOC_REVISION_51_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 52;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-personal-experiments'),{note:'Three original experiment videos shown simultaneously, left, center and right, within the standard slide body. Original slide header, DGIST branding and footer are retained. No added title or descriptions. Silent looping playback pauses when leaving the slide.'});
+
+window.POSTDOC_REVISION_52_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 53;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-personal-experiments'),{title:'RaPhy-AD: Closed-loop Test Results',note:'Three enlarged original experiment videos in the standard slide layout, with concise English score definitions beneath them. Definitions cover collision/offroad flags, the scorer’s at-fault rule, GT tracking errors, progress ratios, safety-monitor activation and Agg/Per-Ts columns. Definitions link to NVIDIA AlpaSim evaluation code.'});
