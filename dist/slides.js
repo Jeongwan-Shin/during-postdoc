@@ -68,3 +68,7 @@ window.POSTDOC_CONTENT_REVISION = 27;
 window.POSTDOC_REVISION_27_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 28;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='research-next-steps'),{subtitle:'The shared bottleneck is data.',context:'Real-world indoor sensing',gap:'1. Closed-loop test\n2. World model',idea:'Radar-based digital twins\nSim-to-real',body:'',note:'Research focus · shared data bottleneck',references:''});
+
+window.POSTDOC_REVISION_28_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 29;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='research-next-steps'),{context:'Real-world indoor datasets\nFall detection\nRespiration detection',idea:'Digital twins\nSim-to-real'});
