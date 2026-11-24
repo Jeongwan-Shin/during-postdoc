@@ -7,3 +7,6 @@
 
 /* One fixed box pipeline for stages 2–5; only the active step and copy change. */
 .nf-pipeline-svg{display:none;width:100%;height:100%;overflow:visible}.nf-is-pipeline>.nf-svg{display:none}.nf-is-pipeline>.nf-pipeline-svg{display:block}.nf-pipeline-mode .nf-route{visibility:hidden;opacity:0;pointer-events:none}.nf-pipe-node rect{fill:#fafcfd;stroke:#b5cad9;stroke-width:2;transition:fill .3s,stroke .3s}.nf-pipe-number{font-size:19px;fill:#8aa4b7}.nf-pipe-title{font-size:20px;fill:#476d8a;font-weight:550}.nf-pipe-detail{font-size:17px;fill:#8098aa}.nf-pipe-active rect{fill:#eaf3fa;stroke:#2f709f;stroke-width:2.8}.nf-pipe-active .nf-pipe-title,.nf-pipe-active .nf-pipe-number{fill:#215f92}.nf-layout{height:28.5cqw}@media(max-width:700px) and (orientation:portrait){.nf-layout{height:auto}.nf-pipeline-mode .nf-visual{height:190px}}
+
+/* All five stages stay connected from the first explanation onward. */
+.nf-pipe-title{font-size:22px}.nf-pipe-detail{font-size:18px}.nf-pipe-number{font-size:22px}.nf-layout{height:33.3cqw}@media(max-width:700px) and (orientation:portrait){.nf-layout{height:auto}.nf-pipeline-mode .nf-visual{height:260px;overflow-x:auto}.nf-pipeline-svg{min-width:650px;height:260px}}
