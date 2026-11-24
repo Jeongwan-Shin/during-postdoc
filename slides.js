@@ -119,3 +119,7 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='seminars'),{title:'Real → 
 window.POSTDOC_REVISION_36_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 37;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-nurec'),{title:'NuRec + OpenUSD, one step at a time',subtitle:'Reconstruct appearance. Compose the scene. Run it in simulation.',body:'NuRec reconstructs and renders scene appearance from real sensor data. OpenUSD describes and composes reusable scene content. A simulator adds physical behavior and runs the robot.',note:'Step-by-step vector schematic based on NVIDIA and OpenUSD documentation; official reconstructed-room GIF.'});
+
+window.POSTDOC_REVISION_37_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 38;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-nurec'),{note:'Official NVIDIA OpenUSD diagrams, SimReady asset images, original reconstruction and robotics GIFs, and an embedded NuRec Isaac Sim setup tutorial.'});

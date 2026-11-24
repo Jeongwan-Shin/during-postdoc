@@ -1,0 +1,11 @@
+{
+  "source": "https://developer.nvidia.com/ko-kr/blog/3-easy-ways-to-supercharge-your-robotics-development-using-openusd/",
+  "credit": "NVIDIA Technical Blog",
+  "assets": {
+    "openusd-ecosystem.webp": "https://developer-blogs.nvidia.com/ko-kr/wp-content/uploads/sites/5/2025/10/OpenUSD-ecosystem-1-png-1024x495.webp",
+    "openusd-stage.webp": "https://developer-blogs.nvidia.com/ko-kr/wp-content/uploads/sites/5/2025/10/OpenUSD-stage-png-1024x399.webp",
+    "simready-properties.webp": "https://developer-blogs.nvidia.com/ko-kr/wp-content/uploads/sites/5/2025/10/SimReady-3D-png-1024x576.webp",
+    "simready-library.webp": "https://developer-blogs.nvidia.com/ko-kr/wp-content/uploads/sites/5/2025/10/Lightwheel-Marketplace-png-1024x599.webp",
+    "openusd-robotics.gif": "https://developer-blogs.nvidia.com/ko-kr/wp-content/uploads/sites/5/2025/10/OpenUSD-robotics.gif"
+  }
+}
