@@ -1,0 +1,28 @@
+{
+  "photos": "User-provided reference photos, kept in the supplied order. No external attribution inferred.",
+  "carla": {
+    "source": "https://github.com/rohithr87/CILRS-Autonomous-Driving-CARLA",
+    "asset": "https://raw.githubusercontent.com/rohithr87/CILRS-Autonomous-Driving-CARLA/main/demo/demo_clear.gif"
+  },
+  "waymo": {
+    "source": "https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/",
+    "assets": {
+      "waymo-elephant": {
+        "original": "https://storage.googleapis.com/waymo-prod-cdn/uploads/31acb4fdb58d86d70d02e5a4ed436bf6-elephant_og_joint.compressed.mp4",
+        "derived": "waymo-elephant.gif",
+        "processing": "First 8 seconds, 10 fps, 800px wide; looped GIF"
+      },
+      "waymo-rain": {
+        "original": "https://storage.googleapis.com/waymo-prod-cdn/uploads/c4efe0f0b124a0534528b58cbdbf636f-mutation_weather_2_rainy_og_joint.compressed.mp4",
+        "derived": "waymo-rain.gif",
+        "processing": "First 8 seconds, 10 fps, 800px wide; looped GIF"
+      },
+      "waymo-snow": {
+        "original": "https://storage.googleapis.com/waymo-prod-cdn/uploads/bf02a3ebf193312d4b540973115d0484-world_knowledge_snowy_ggbridge_og_joint.compressed.mp4",
+        "derived": "waymo-snow.gif",
+        "processing": "First 8 seconds, 10 fps, 800px wide; looped GIF"
+      }
+    }
+  },
+  "note": "Independent illustrations, not a single pipeline or measured transfer experiment. Generated outputs are synthetic."
+}

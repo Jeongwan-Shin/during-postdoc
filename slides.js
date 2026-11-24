@@ -111,3 +111,7 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='seminars'),{eyebrow:'NVIDIA 
 window.POSTDOC_REVISION_34_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 35;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='seminars'),{title:'Why Real ↔ Sim?',subtitle:'Real-world videos are plentiful. Dangerous situations are hard to stage.',context:'Many videos; limited rare-event coverage',gap:'Create rare / dangerous scenarios',idea:'Photorealistic synthetic data',body:'Generate hard-to-capture scenarios in simulation, convert them into photorealistic synthetic data, and use them for model training.',note:'Official NVIDIA Isaac Lab robot simulation GIF; conceptual data-generation workflow',sourceUrl:'https://developer.nvidia.com/blog/r2d2-adapting-dexterous-robots-with-nvidia-research-workflows-and-models/'});
+
+window.POSTDOC_REVISION_35_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 36;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='seminars'),{title:'Real → Sim → Real',subtitle:'From real-world collection to scalable synthetic experience',eyebrow:'NVIDIA · THE DATA CHALLENGE',note:'User-supplied photos; CARLA, Waymo and NVIDIA illustrative examples',body:'Collect real-world data, expand experience in simulation, generate long-tail scenarios, and bridge the visual domain gap for model training.'});
