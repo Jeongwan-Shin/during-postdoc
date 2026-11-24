@@ -87,3 +87,19 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='cross-domain-question'),{sub
 window.POSTDOC_REVISION_31_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 32;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='cross-domain-question'),{context:'NVIDIA AI Day Seoul',gap:'Upstage Solar Day',idea:'PyTorch Day Korea'});
+
+window.POSTDOC_REVISION_32_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 33;
+(() => {
+ const slides=window.POSTDOC_SLIDES,i=slides.findIndex(s=>s.id==='seminars');
+ Object.assign(slides[i],{kind:'vla',sceneKey:'nv-overview',chapter:'NVIDIA · Physical AI',eyebrow:'NVIDIA · DATA BOTTLENECK',title:'Real → Sim → Real',subtitle:'Why build a connected loop for autonomous systems and physical AI?',body:'Real-world capture is slow and costly; reusable simulation helps expand coverage of rare and long-tail events.',note:'Schematic workflow informed by NVIDIA official sources',sourceLabel:'NVIDIA official sources',sourceUrl:'https://developer.nvidia.com/omniverse/nurec',references:''});
+ const rows=[
+ ['nvidia-nurec','nv-nurec','DIGITAL TWIN · REAL2SIM','Omniverse NuRec + OpenUSD','Reconstruct a captured world as a reusable simulation scene','NuRec turns camera or LiDAR observations into reusable, OpenUSD-based scenes for interactive simulation.','https://developer.nvidia.com/omniverse/nurec'],
+ ['nvidia-isaac','nv-isaac','DIGITAL TWIN · ROBOTICS','Isaac Sim','Make a scene interactive with physics, robots and sensors','Isaac Sim adds physics, robots and sensors so tasks can be repeated, data generated and behavior evaluated.','https://developer.nvidia.com/isaac/sim'],
+ ['nvidia-transfer','nv-transfer','WORLD MODEL · CONTROLLED GENERATION','Cosmos Transfer','Keep scene guidance while changing appearance','Structured controls guide photorealistic video generation, expanding visual diversity without collecting every variation in reality.','https://research.nvidia.com/labs/cosmos-lab/cosmos-transfer2.5/'],
+ ['nvidia-dreams','nv-dreams','WORLD MODEL · INTERACTIVE SIMULATION','Cosmos-Dreams','Generate observations that react to driving actions','Generate the next observations from past frames and driving actions to expand closed-loop scenarios.','https://research.nvidia.com/labs/sil/projects/omnidreams-blog/'],
+ ['nvidia-alpasim','nv-alpasim','CLOSED LOOP · AUTONOMOUS DRIVING','AlpaSim','A decision changes what the policy sees next','AlpaSim updates the simulated world after each action and returns new sensor observations for the next decision.','https://github.com/NVlabs/alpasim'],
+ ['nvidia-alpagym','nv-alpagym','CLOSED LOOP · POLICY LEARNING','AlpaGym','Turn simulation experience into policy improvement','AlpaGym scores AlpaSim rollouts and uses their rewards to update the driving policy in a repeated learning loop.','https://developer.nvidia.com/blog/how-to-post-train-autonomous-vehicle-models-in-closed-loop-with-nvidia-alpamayo/']
+ ];
+ slides.splice(i+1,0,...rows.map(([id,sceneKey,eyebrow,title,subtitle,body,sourceUrl])=>({id,kind:'vla',sceneKey,chapter:'NVIDIA · Physical AI',eyebrow:'NVIDIA · '+eyebrow,title,subtitle,body,sourceUrl,sourceLabel:'NVIDIA official visual and documentation',references:''})));
+})();

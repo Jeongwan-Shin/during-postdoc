@@ -1,0 +1,17 @@
+{
+  "credit": "NVIDIA official websites and technical/research blogs",
+  "assets": {
+    "nurec-official.png": "https://developer.download.nvidia.com/images/nurec/public-sector-news-lilly-ari-1920x1280.png",
+    "isaac-workflow.png": "https://developer.download.nvidia.com/images/isaac/sim/isaac-sim-main.png",
+    "alpagym-workflow.webp": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/05/end-to-end-workflow-post-train-av-model-nvidia-alpamayo-alpagym.webp",
+    "alpasim-rollouts.gif": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/05/grid-car-street-videos.gif",
+    "alpagym-architecture.png": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/05/closed-loop-post-training-nvidia-alpagym-2-625x775.png",
+    "transfer-depth.gif": "https://research.nvidia.com/labs/cosmos-lab/cosmos-transfer2.5/assets/video/section01_input_output_depth.gif",
+    "transfer-result.gif": "https://research.nvidia.com/labs/cosmos-lab/cosmos-transfer2.5/assets/video/section01_input_output_depth_res.gif",
+    "dreams-closed-loop.jpg": "https://research.nvidia.com/labs/sil/projects/omnidreams-blog/images/fig1.jpg",
+    "dreams-poster.jpg": "https://research.nvidia.com/labs/sil/projects/omnidreams-blog/assets/og-card.jpg",
+    "nurec-room.gif": "https://developer-blogs.nvidia.com/wp-content/uploads/2025/10/humanoid-robot-dancing-among-tables-chairs.gif",
+    "isaac-lab.jpg": "https://developer.download.nvidia.com/images/isaac/sim/nvidia-isaac-lab-1920x1080.jpg",
+    "dreams-stream": "https://research.nvidia.com/labs/sil/projects/omnidreams-blog/wind.mp4"
+  }
+}
