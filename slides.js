@@ -160,3 +160,7 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-dreams'),{eyebrow:'NV
 window.POSTDOC_REVISION_46_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 47;
 window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='nvidia-dreams')+1,0,{id:'raphy-closed-loop-research',kind:'vla',chapter:'NVIDIA',eyebrow:'NVIDIA → RAPHY · RESEARCH DIRECTION',title:'What can we build with these tools?',subtitle:'',body:'Proposed radar-based closed-loop research pipeline',sceneKey:'nv-raphy-pipeline',note:'Wide vector pipeline with hover, keyboard-focus and touch previews from the supplied image. NuRec and Cosmos-Dreams provide reconstruction and visual scenario generation; custom integration connects generated scenarios to sensor simulation. RaPhy planning returns through a vehicle controller.',references:''});
+
+window.POSTDOC_REVISION_47_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 48;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-closed-loop-research'),{note:'Wide proposed pipeline: Cosmos-Dreams scenarios enter NuRec through custom reconstruction. NuRec outputs both real (blue) and generated (purple) scene reconstructions to Isaac Sim. Closed-loop rollouts and rewards feed additional RL training, with updated model weights returning to RaPhy-AD. Six interactive image previews.'});
