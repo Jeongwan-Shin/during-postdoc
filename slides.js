@@ -64,3 +64,7 @@ window.POSTDOC_CONTENT_REVISION = 27;
  const slides=window.POSTDOC_SLIDES, i=slides.findIndex(s=>s.id==='vla-agent-distillation');
  slides.splice(i+1,0,{id:'research-next-steps',kind:'vla',sceneKey:'research-next-steps',chapter:'Next Steps',eyebrow:'RESEARCH OUTLOOK',title:'Next Steps',subtitle:'Three directions for the next stage of research',context:'Recognize falls and stumbles across diverse real-world indoor environments, then generate event reports.',gap:'Extend radar-based physical understanding to closed-loop interaction, diffusion action models and world models.',idea:'Build a robot simulation environment to develop and evaluate multi-sensor VLA policies before real-world deployment.',body:'From real-world sensing to predictive physical intelligence and simulated robot action.',note:'Planned research directions',sourceLabel:'',sourceUrl:'',references:''});
 })();
+
+window.POSTDOC_REVISION_27_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 28;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='research-next-steps'),{subtitle:'The shared bottleneck is data.',context:'Real-world indoor sensing',gap:'1. Closed-loop test\n2. World model',idea:'Radar-based digital twins\nSim-to-real',body:'',note:'Research focus · shared data bottleneck',references:''});
