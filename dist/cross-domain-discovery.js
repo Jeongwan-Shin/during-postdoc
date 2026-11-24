@@ -1,0 +1,14 @@
+/* A brief visual invitation to seek useful research and technologies. */
+(() => {
+'use strict';
+const diagram=`<svg class="discovery-map" viewBox="0 0 800 220" role="img" aria-label="A magnifying glass explores research papers, model connections and technology components" xmlns="http://www.w3.org/2000/svg">
+<path class="discovery-route" d="M120 131Q211 8 340 83T651 96" fill="none" stroke="#d2dfE9" stroke-width="2" stroke-dasharray="5 8"/>
+<g class="discovery-node discovery-paper" style="--disc-delay:0s" transform="translate(120 115)"><circle r="60" fill="#f0f6fb"/><path d="M-24 -38H10L27 -21V37H-24Z" fill="#fff" stroke="#7ca5c5" stroke-width="2"/><path d="M10 -38V-21H27M-13 -8H15M-13 3H15M-13 14H7" fill="none" stroke="#94b4ce" stroke-width="2"/><path d="M-18 24L-12 30L0 19" fill="none" stroke="#517da0" stroke-width="2"/></g>
+<g class="discovery-node discovery-model" style="--disc-delay:.25s" transform="translate(365 84)"><circle r="60" fill="#f5f0f9"/><path d="M-30 -23L0 -3L28 -25M-30 -23L-28 28L0 -3L29 27L28 -25M-28 28L29 27" fill="none" stroke="#b7a1cc" stroke-width="2"/><g fill="#d4c5e3" stroke="#9e83b7" stroke-width="1.5"><circle cx="-30" cy="-23" r="9"/><circle cy="-3" r="11"/><circle cx="28" cy="-25" r="8"/><circle cx="-28" cy="28" r="8"/><circle cx="29" cy="27" r="10"/></g></g>
+<g class="discovery-node discovery-tech" style="--disc-delay:.5s" transform="translate(650 115)"><circle r="60" fill="#edf6f1"/><rect x="-29" y="-29" width="58" height="58" rx="7" fill="#fff" stroke="#82ac97" stroke-width="2"/><rect x="-17" y="-17" width="34" height="34" rx="4" fill="#e0eee6" stroke="#a1c2b0"/>${[-19,0,19].map(v=>`<path d="M${v} -40V-29M${v} 29V40M-40 ${v}H-29M29 ${v}H40" stroke="#82ac97" stroke-width="2"/>`).join('')}<path d="M-9 0L-3 6L10 -8" fill="none" stroke="#67967e" stroke-width="2.5"/></g>
+<g class="discovery-search"><circle r="43" fill="#fff" fill-opacity=".74" stroke="#285e91" stroke-width="4"/><circle r="34" fill="none" stroke="#d3e3ef" stroke-width="1.5"/><path d="M31 31L61 61" stroke="#285e91" stroke-width="10" stroke-linecap="round"/><path d="M-25 -7Q-24 -24 -8 -28" fill="none" stroke="#aac8dd" stroke-width="3" stroke-linecap="round"/></g>
+</svg>`;
+function render(s,e){return `<div class="cross-domain-discovery">${e('title',s.title,'h1','discovery-lead')}${e('subtitle',s.subtitle,'h2','discovery-question')}<div class="discovery-visual">${diagram}</div>${e('body',s.body,'p','discovery-invitation')}</div>`;}
+function update(el,n,editing){el.classList.add('discovery-slide');el.dataset.discoveryStep=String(editing?0:n);el.querySelector('.discovery-lead').setAttribute('aria-hidden',String(!editing&&n>0));el.querySelector('.discovery-visual').setAttribute('aria-hidden',String(editing||n===0));el.querySelector('.discovery-invitation').setAttribute('aria-hidden',String(!editing&&n===0));}
+window.VLA_SCENES['cross-domain-question']={render,maxStep:1,update};
+})();
