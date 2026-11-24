@@ -103,3 +103,7 @@ window.POSTDOC_CONTENT_REVISION = 33;
  ];
  slides.splice(i+1,0,...rows.map(([id,sceneKey,eyebrow,title,subtitle,body,sourceUrl])=>({id,kind:'vla',sceneKey,chapter:'NVIDIA · Physical AI',eyebrow:'NVIDIA · '+eyebrow,title,subtitle,body,sourceUrl,sourceLabel:'NVIDIA official visual and documentation',references:''})));
 })();
+
+window.POSTDOC_REVISION_33_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 34;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='seminars'),{eyebrow:'NVIDIA · REAL ↔ SIM',title:'Real ↔ Sim',subtitle:'',body:'',note:'Real-world capture illustration and CARLA 3D simulation example',sourceUrl:'https://carla.org/2024/12/19/release-0.10.0/'});
