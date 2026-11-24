@@ -168,3 +168,7 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-closed-loop-research')
 window.POSTDOC_REVISION_48_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 49;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-closed-loop-research'),{note:'Proposed pipeline: Isaac Sim sends measured Simulation Error directly to RL Training. Evaluation errors define rewards for policy updates; updated weights return to RaPhy-AD. The trajectory/control feedback loop remains separate.'});
+
+window.POSTDOC_REVISION_49_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 50;
+window.POSTDOC_SLIDES = window.POSTDOC_SLIDES.filter(s=>!['nvidia-alpasim','nvidia-alpagym'].includes(s.id));
