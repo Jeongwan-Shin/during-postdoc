@@ -152,3 +152,7 @@ window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='nvidia-t
 window.POSTDOC_REVISION_44_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 45;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-dreams'),{subtitle:'',body:'A strong gust of wind blows across an urban road.',note:'Media-focused official NVIDIA windy driving demo. Example text prompt → Cosmos-Dreams → generated video. The displayed prompt is illustrative, not a quotation of the original generation prompt. No numbered steps.'});
+
+window.POSTDOC_REVISION_45_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 46;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-dreams'),{eyebrow:'NVIDIA · COSMOS 3 · SYNTHETIC SCENES',title:'Cosmos 3',body:'',note:'Original NVIDIA GIFs in the requested order: Figure 9 Warehouse Operations Scenes, Figure 7 Digital Human Scenes, Figure 2 generated warehouse safety video. Click to switch examples.',sourceUrl:'https://developer.nvidia.com/ko-kr/blog/develop-physical-ai-reasoning-world-and-action-models-with-nvidia-cosmos-3/',sourceLabel:'NVIDIA Cosmos 3 technical blog'});
