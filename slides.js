@@ -143,3 +143,8 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-isaac'),{title:'From 
 window.POSTDOC_REVISION_42_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
 window.POSTDOC_CONTENT_REVISION = 43;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-isaac'),{subtitle:'Reconstruct the world, simulate it, then close the loop with RaPhy.',note:'Original two-stage reference layout: Real-world Data → NuRec above, Isaac Sim → RaPhy-AD and Vehicle Controller below. No Digital Scene box. NuRec connects directly to Isaac Sim. Moving dotted arrows show data and feedback flow; six sequential explanations on the right.'});
+
+window.POSTDOC_REVISION_43_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 44;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='nvidia-transfer'),{subtitle:'',body:'',note:'Media-only Cosmos Transfer comparison. No numbered steps or explanatory pipeline.'});
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='nvidia-transfer')+1,0,{id:'nvidia-sim-to-real-demo',kind:'vla',chapter:'NVIDIA',eyebrow:'NVIDIA · SIM-TO-REAL',title:'Bridging the sim-to-real gap',subtitle:'',body:'',sceneKey:'nv-sim2real-demo',sourceUrl:'https://www.youtube.com/watch?v=tudMMCq04SA&t=69s',sourceLabel:'NVIDIA · Bridging the Sim-to-Real Gap for Accelerated Robot Training',note:'Requested excerpt 1:09–1:26, converted from the NVIDIA video to a silent looping GIF.',references:''});
