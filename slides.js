@@ -79,3 +79,7 @@ window.POSTDOC_CONTENT_REVISION = 30;
  const slides=window.POSTDOC_SLIDES, i=slides.findIndex(s=>s.id==='research-next-steps');
  slides.splice(i+1,0,{id:'cross-domain-question',kind:'chapter',sceneKey:'cross-domain-question',chapter:'Cross-Domain Research',eyebrow:'',title:'How can we address\nthese challenges?',subtitle:'What can we learn from research\nin other domains?',references:''});
 })();
+
+window.POSTDOC_REVISION_30_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 31;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='cross-domain-question'),{subtitle:'Which research ideas and technologies\ncan we use?',body:'Let’s find out.'});
