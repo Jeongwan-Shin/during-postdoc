@@ -262,3 +262,11 @@ window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='pytorch-
  idea:'Alongside autoregressive decoding, repeated denoising computation must also be optimized.',
  sceneKey:'pytorch-vla-denoising',references:'',note:'Transition statement requested by the user: flow-matching Action Expert inference requires attention to repeated denoising computation as well as autoregressive decoding.'
 });
+
+window.POSTDOC_REVISION_60_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 61;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='pytorch-day-vla-denoising'),{
+ context:'Flow-matching VLAs use an Action Expert. Alongside autoregressive decoding, repeated denoising computation must also be optimized.',
+ idea:'Reuse the VLM context, then optimize the repeated Action Expert computation.',
+ note:'Native motion comparison, model optimization matrix and GR00T N1.7 latency charts redrawn from the three user-provided captures. Statuses and benchmark values are reported from these captures, not independently measured.'
+});
