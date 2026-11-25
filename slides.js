@@ -298,3 +298,11 @@ window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='pytorch-
  title:'What made training faster?',subtitle:'Seven bottlenecks, organized into three areas of optimization.',sceneKey:'rlwrld-bottlenecks',references:'',
  body:'Reduce synchronization, transfers and memory traffic; keep GPU work efficient and balanced.',note:'English native reconstruction of the user-provided RLWRLD bottleneck summary. CPU–GPU synchronization and transfer; kernel launches, intermediate memory traffic and Tensor Core alignment; distributed load balance and graph breaks. Related talk slide names are retained in row tooltips.'
 });
+
+window.POSTDOC_REVISION_65_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 66;
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='pytorch-day-rlwrld-bottlenecks')+1,0,{
+ id:'pytorch-day-host-planner',kind:'vla',chapter:'PyTorch Day Korea',eyebrow:'PYTORCH DAY KOREA · IMPLICIT D2H',
+ title:'Keep CPU–GPU synchronization out of the hot path',subtitle:'Prepare metadata on the host, then reuse it during device execution.',sceneKey:'host-planner',references:'',
+ note:'Native English reconstruction of the supplied Implicit D2H and Host Planner captures. Conceptual timelines and illustrative pseudocode, not performance measurements. Primary sources: https://github.com/huggingface/transformers/pull/45396 and https://github.com/huggingface/transformers/pull/47170. PR 45396 supports precomputed vision/audio tensors outside traced regions; PR 47170 computes Flash Attention max sequence length once at model/encoder level and reuses it across attention layers. No claim that every synchronization is eliminated or that a specific installed version includes these changes.'
+});
