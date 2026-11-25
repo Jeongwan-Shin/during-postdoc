@@ -223,3 +223,15 @@ const solarCaptureSlides = [
  ['10','Domain specialization: agent data and harness engineering','Workflow-task combinations, agent learning and evaluation data, and harness engineering.']
 ].map(([num,title,imageAlt])=>({id:'solar-jpeg-'+num,kind:'vla',chapter:'Upstage Solar Day',eyebrow:'UPSTAGE SOLAR DAY',title,sceneKey:'solar-capture-'+num,imageAlt,note:'User-requested original JPEG '+num+'.jpeg, inserted as one photo slide. Original image aspect ratio and all image content are preserved.',references:''}));
 window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='solar-mopd-distillation')+1,0,...solarCaptureSlides);
+
+window.POSTDOC_REVISION_57_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 58;
+const solarRedrawSubtitles = [
+ 'A reproducible loop turns specifications, attempts and verification signals into learning data.',
+ 'Replace code-only tests with task-specific rubrics and expert review.',
+ 'Generate the work request, trajectory, deliverable and evaluation criteria together.',
+ 'Move beyond a single input–output pair to a complete work environment and process.',
+ 'Expand from document outputs to the environment and process needed to produce them.',
+ 'Define what agents learn and evaluate, then design the environment in which they execute.'
+];
+for(let n=5;n<=10;n++){const s=window.POSTDOC_SLIDES.find(s=>s.id==='solar-jpeg-'+String(n).padStart(2,'0'));Object.assign(s,{sceneKey:'solar-workflow-'+String(n).padStart(2,'0'),subtitle:solarRedrawSubtitles[n-5],note:'English native vector/HTML reconstruction of user-provided Solar Day capture '+String(n).padStart(2,'0')+'.jpeg. Diagrams and tables reveal sequentially. Claims and examples are from the captured talk.',references:''});}
