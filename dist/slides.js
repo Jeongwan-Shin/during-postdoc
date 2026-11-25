@@ -290,3 +290,11 @@ window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='pytorch-
  title:'Faster training for physical AI models',subtitle:'Reported optimization results from the RLWRLD presentation.',sceneKey:'rlwrld-speedup',references:'',
  note:'Results redrawn from the user-provided Faster Models, Faster Team capture: GR00T N1.7 training 2.91×; RLDX-1.1 training 2.27×; Cosmos WAM training 1.80×; RLDX-1.1 inference 1.77×. GR00T and Cosmos are NVIDIA models; RLDX is developed by RLWRLD. These are reported results, not new measurements.'
 });
+
+window.POSTDOC_REVISION_64_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 65;
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='pytorch-day-rlwrld-speedup')+1,0,{
+ id:'pytorch-day-rlwrld-bottlenecks',kind:'vla',chapter:'PyTorch Day Korea',eyebrow:'PYTORCH DAY KOREA · RLWRLD OPTIMIZATION',
+ title:'What made training faster?',subtitle:'Seven bottlenecks, organized into three areas of optimization.',sceneKey:'rlwrld-bottlenecks',references:'',
+ body:'Reduce synchronization, transfers and memory traffic; keep GPU work efficient and balanced.',note:'English native reconstruction of the user-provided RLWRLD bottleneck summary. CPU–GPU synchronization and transfer; kernel launches, intermediate memory traffic and Tensor Core alignment; distributed load balance and graph breaks. Related talk slide names are retained in row tooltips.'
+});
