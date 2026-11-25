@@ -211,3 +211,15 @@ const solarPosttrainingSlides = [
  {id:'solar-mopd-distillation',kind:'vla',chapter:'Upstage Solar Day',eyebrow:'UPSTAGE SOLAR DAY · MOPD',title:'MOPD brings specialist capabilities into one student',subtitle:'Multi-Teacher On-Policy Distillation guides the student’s own rollouts, token by token.',sceneKey:'solar-mopd',note:'English vector reconstruction of the user-provided Solar Day slide 21. Common general-SFT checkpoint → parallel math/STEM, coding/SWE, tool/work-agent, preference/safety specialization → MOPD student. Student rollout → matched-teacher token scoring at the same prefix → token-level reverse-KL or log-probability-difference update. Teachers guide student-visited states rather than only fixed offline trajectories.',references:''}
 ];
 window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='solar-long-context-data')+1,0,...solarPosttrainingSlides);
+
+window.POSTDOC_REVISION_56_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 57;
+const solarCaptureSlides = [
+ ['05','Coding turns verified execution into training data','Human specifications, AI trajectories, checkers and reusable training data.'],
+ ['06','From coding verification to real-world work','A comparison of coding and real-world work: criteria, generated processes, verification and accumulated data.'],
+ ['07','OfficeVerse spans 12 document task types','OfficeVerse document-task types, from analysis and reporting to communication and research.'],
+ ['08','Industry benchmarks require documents, tools and state','Industry benchmark examples and the documents, tools and state required to perform real work.'],
+ ['09','Task types need a shared workspace','Twelve task types and workspace capabilities for agent workflows.'],
+ ['10','Domain specialization: agent data and harness engineering','Workflow-task combinations, agent learning and evaluation data, and harness engineering.']
+].map(([num,title,imageAlt])=>({id:'solar-jpeg-'+num,kind:'vla',chapter:'Upstage Solar Day',eyebrow:'UPSTAGE SOLAR DAY',title,sceneKey:'solar-capture-'+num,imageAlt,note:'User-requested original JPEG '+num+'.jpeg, inserted as one photo slide. Original image aspect ratio and all image content are preserved.',references:''}));
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='solar-mopd-distillation')+1,0,...solarCaptureSlides);
