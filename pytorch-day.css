@@ -2,3 +2,5 @@
 
 .py-vla-statement{max-width:80cqw;margin:5cqw 0 0;border-left:3px solid #1b5290;padding-left:2.8cqw}.py-vla-context{font-size:2.6cqw;line-height:1.5;color:#5d7489;margin:0 0 3cqw;max-width:73cqw}.py-vla-emphasis{font-size:3.5cqw;line-height:1.35;font-weight:650;letter-spacing:-.025em;color:#1b5290;margin:0;max-width:76cqw}
 @media(max-width:700px) and (orientation:portrait){.py-vla-statement{max-width:none;margin:35px 0 0;padding-left:20px}.py-vla-context{max-width:none;font-size:22px;line-height:1.5;margin-bottom:30px}.py-vla-emphasis{max-width:none;font-size:28px;line-height:1.4}}
+
+.explore-training-main h1{font-size:4.5cqw;line-height:1.9;color:#1b5290}.explore-training-main h1::first-line{color:#0c1117}@media(max-width:700px) and (orientation:portrait){.explore-training-main h1{font-size:6cqw;line-height:2}}
