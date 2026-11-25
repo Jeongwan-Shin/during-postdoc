@@ -6,15 +6,17 @@ const box=(x,y,w,h,text,c=B,fs=20)=>`<rect x="${x}" y="${y}" width="${w}" height
 const path=(d,c=M)=>`<path class="vm-stream" d="${d}" stroke="${c}" fill="none" stroke-width="2" stroke-dasharray="3 7" marker-end="url(#vm-arrow)"/>`;
 const reveal=(n,s)=>`<g data-vm-after="${n}">${s}</g>`;
 function diagram(){let d=txt(230,28,'Conventional LLM',25,B)+txt(760,28,'Flow-matching VLA',25,P)+`<path d="M495 18V340" stroke="#dce5ee"/>`;
-d+=reveal(0,box(24,47,100,42,'Start',G,20)+path('M74 90V109',G)+box(35,110,410,84,'',G)+txt(240,142,'LLM backbone',25,G)+txt(240,176,'KV cache · attention · compilation',19,G));
+d+=reveal(0,box(24,47,88,42,'Start',G,20)+path('M68 90V124',G));
 for(let i=0;i<4;i++){
- const x=24+i*116,c=[B,P,O,G][i],mid=x+50;
- d+=reveal(i+1,path(`M${mid} 195V229`,c)+`<g class="vm-output-arrival">${box(x,230,100,44,'Token '+(i+1),c,20)}</g>`);
- if(i<3){const target=mid+116,left=18-i*7,bottom=283+i*8,top=42-i*3;
- d+=reveal(i+1,`<g class="vm-feedback-arrival">${path(`M${mid} 275V${bottom}H${left}V${top}H${target}V46`,c)}<g class="vm-prefix-token">${box(x+116,47,100,42,'Token '+(i+1),c,20)}</g>${path(`M${target} 90V109`,c)}</g>`);
+ const x=24+i*116,c=[B,P,O,G][i],mid=x+44;
+ d+=reveal(i,box(x,125,88,69,'',G)+txt(mid,151,'LLM',21,G)+txt(mid,176,'backbone',17,G));
+ d+=reveal(i+1,path(`M${mid} 195V229`,c)+`<g class="vm-output-arrival">${box(x,230,88,44,'Token '+(i+1),c,19)}</g>`);
+ if(i<3){const target=mid+116;
+ d+=reveal(i+1,`<g class="vm-feedback-arrival">${path(`M${x+88} 252C${x+128} 310 ${x+102} 304 ${x+102} 164S${x+102} 20 ${x+116} 68`,c)}<g class="vm-prefix-token">${box(x+116,47,88,42,'Token '+(i+1),c,19)}</g>${path(`M${target} 90V124`,c)}</g>`);
  }
 }
-d+=reveal(1,txt(240,325,'Autoregressive decoding',24,B)+txt(240,348,'Previous tokens accumulate in the context',17,M));
+d+=reveal(0,txt(240,305,'Shared LLM backbone · KV cache · attention · compilation',16,G));
+d+=reveal(1,txt(240,331,'Autoregressive decoding',24,B)+txt(240,351,'Previous tokens accumulate in the context',16,M));
 d+=reveal(5,box(543,47,421,42,'Image + language + state',P,20)+path('M754 89V104',P)+box(611,105,285,44,'VLM backbone',P,22)+path('M754 150V169',P));
 d+=reveal(6,`<rect class="vm-expert" x="525" y="172" width="457" height="167" rx="11" fill="#f4f8fd" stroke="${B}" stroke-width="2"/>${txt(754,199,'Action Expert',24,B)}`+['Noise','Step 1','Step 2','Action'].map((v,i)=>`<g class="vm-denoise" style="--delay:${i*.3}s">${box(541+i*109,226,93,50,v,i===3?G:B,20)}${i?path(`M${530+i*109} 251H${539+i*109}`,B):''}</g>`).join('')+txt(754,324,'Repeated denoising → action chunk',20,B)+`<path class="vm-stream" d="M857 279V291H650V279" stroke="${B}" fill="none" stroke-dasharray="3 7"/>`);
 return `<svg class="vm-diagram" viewBox="0 0 1000 350" role="img" aria-label="On the left, Start and Token 1, 2, 3 accumulate above the LLM backbone; generated Token 1, 2, 3, 4 accumulate below; each generated token connects to the same token in the growing input context; image, language and state feed a VLM backbone and an iterative denoising Action Expert on the right."><defs><marker id="vm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>${d}</svg>`;}
