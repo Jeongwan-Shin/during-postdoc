@@ -53,4 +53,10 @@ const configs={
 };
 function update(el,n,editing,key){const c=configs[key],step=editing?c.maxStep:n;el.classList.add('solar-day-slide');el.dataset.solarScene=key;el.dataset.solarStep=String(step);el.querySelectorAll('[data-solar-after]').forEach(g=>{const shown=Number(g.dataset.solarAfter)<=step;g.classList.toggle('solar-shown',shown);g.setAttribute('aria-hidden',String(!shown));});el.querySelector('.scene-state').textContent=c.states[step];const b=el.querySelector('[data-scene-next]');b.disabled=editing;b.textContent=c.next[step];}
 for(const [key,c] of Object.entries(configs))window.VLA_SCENES[key]={render:c.render,maxStep:c.maxStep,update:(el,n,editing)=>update(el,n,editing,key)};
+// Keep the six supplied JPEG captures as individual, uncropped slides.
+for(let n=5;n<=10;n++){
+ const num=String(n).padStart(2,'0'),key='solar-capture-'+num;
+ window.VLA_SCENES[key]={maxStep:0,render:(s,e)=>`${e('title',s.title,'h1','solar-capture-heading')}<figure class="solar-capture-frame"><a href="assets/solar-day/captures/${num}.jpeg" target="_blank" rel="noopener noreferrer" aria-label="Open capture ${num} at full size"><img src="assets/solar-day/captures/${num}.jpeg" alt="${String(s.imageAlt||'Upstage Solar Day presentation capture '+num).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}" loading="lazy"></a></figure>`,update:el=>el.classList.add('solar-photo-slide')};
+}
+
 })();
