@@ -270,3 +270,9 @@ Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='pytorch-day-vla-denoising'),
  idea:'Reuse the VLM context, then optimize the repeated Action Expert computation.',
  note:'Native motion comparison, model optimization matrix and GR00T N1.7 latency charts redrawn from the three user-provided captures. Statuses and benchmark values are reported from these captures, not independently measured.'
 });
+
+window.POSTDOC_REVISION_61_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 62;
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='pytorch-day-vla-denoising')+1,0,{
+ id:'pytorch-day-still-hungry',kind:'chapter',chapter:'PyTorch Day Korea',sceneKey:'chapter-title',title:'I’m still hungry.',number:'',eyebrow:'',subtitle:'',references:''
+});
