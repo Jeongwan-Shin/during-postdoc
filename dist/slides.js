@@ -252,3 +252,13 @@ const pytorchDaySlides = [
  ['summary','Match each optimization to its bottleneck','Context reuse, attention, compilation, memory and serving target different costs.']
 ].map(([key,title,subtitle],i)=>({id:'pytorch-day-'+key,kind:'vla',chapter:'PyTorch Day Korea',eyebrow:'PYTORCH DAY KOREA · LLM INFERENCE',title,subtitle,sceneKey:'pytorch-'+key,note:'English native diagram/chart reconstruction of the user-provided PyTorch Day Korea capture '+(i+1)+'. Reported timings and counts belong to the captured talk; they are not new benchmarks. Each capture remains one page, in supplied order.',references:''}));
 window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='solar-jpeg-10')+1,0,...pytorchDaySlides);
+
+window.POSTDOC_REVISION_59_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 60;
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='pytorch-day-summary')+1,0,{
+ id:'pytorch-day-vla-denoising',kind:'vla',chapter:'PyTorch Day Korea',eyebrow:'FROM LLM TO VLA',
+ title:'VLA optimization goes beyond autoregressive decoding',
+ context:'Unlike conventional LLMs, flow-matching VLAs use an Action Expert.',
+ idea:'Alongside autoregressive decoding, repeated denoising computation must also be optimized.',
+ sceneKey:'pytorch-vla-denoising',references:'',note:'Transition statement requested by the user: flow-matching Action Expert inference requires attention to repeated denoising computation as well as autoregressive decoding.'
+});
