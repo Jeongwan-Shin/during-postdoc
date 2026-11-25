@@ -282,3 +282,11 @@ window.POSTDOC_CONTENT_REVISION = 63;
 Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='pytorch-day-still-hungry'),{
  title:'There’s still more to explore.\nWhat about training?',sceneKey:'training-transition'
 });
+
+window.POSTDOC_REVISION_63_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 64;
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='pytorch-day-still-hungry')+1,0,{
+ id:'pytorch-day-rlwrld-speedup',kind:'vla',chapter:'PyTorch Day Korea',eyebrow:'PYTORCH DAY KOREA · TRAINING OPTIMIZATION',
+ title:'Faster training for physical AI models',subtitle:'Reported optimization results from the RLWRLD presentation.',sceneKey:'rlwrld-speedup',references:'',
+ note:'Results redrawn from the user-provided Faster Models, Faster Team capture: GR00T N1.7 training 2.91×; RLDX-1.1 training 2.27×; Cosmos WAM training 1.80×; RLDX-1.1 inference 1.77×. GR00T and Cosmos are NVIDIA models; RLDX is developed by RLWRLD. These are reported results, not new measurements.'
+});
