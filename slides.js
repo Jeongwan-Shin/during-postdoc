@@ -235,3 +235,20 @@ const solarRedrawSubtitles = [
  'Define what agents learn and evaluate, then design the environment in which they execute.'
 ];
 for(let n=5;n<=10;n++){const s=window.POSTDOC_SLIDES.find(s=>s.id==='solar-jpeg-'+String(n).padStart(2,'0'));Object.assign(s,{sceneKey:'solar-workflow-'+String(n).padStart(2,'0'),subtitle:solarRedrawSubtitles[n-5],note:'English native vector/HTML reconstruction of user-provided Solar Day capture '+String(n).padStart(2,'0')+'.jpeg. Diagrams and tables reveal sequentially. Claims and examples are from the captured talk.',references:''});}
+
+window.POSTDOC_REVISION_58_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 59;
+const pytorchDaySlides = [
+ ['roadmap','From naive inference toward an Ollama-class engine','Optimize execution and memory while keeping the model architecture unchanged.'],
+ ['speed','The same model can have very different inference speeds','Compare the implementation, a reading-rate estimate and the Ollama reference.'],
+ ['phases','LLM inference has two distinct phases','Prefill handles the prompt; decode produces the response one token at a time.'],
+ ['cache','Reuse previous keys and values with a KV cache','Compute the new token’s K/V and keep the earlier context available.'],
+ ['sdpa','Let an optimized backend execute attention','SDPA reduces separate operations, kernel launches and intermediate memory traffic.'],
+ ['sdpa-performance','SDPA speeds up the attention operation','Reported timings for one attention operation at three prompt lengths.'],
+ ['gqa','Grouped query attention shares key / value heads','The talk’s Qwen3-0.6B example: 16 query heads and 8 K/V heads.'],
+ ['compile','Compile decode to reduce dispatch and execution gaps','Capture the graph, fuse eligible operations and reuse a stable execution path.'],
+ ['ttft','Time to first token changes across optimization stages','Reported TTFT measurements · lower is better.'],
+ ['further','Four paths toward further inference optimization','A guided tour of the next steps proposed in the presentation.'],
+ ['summary','Match each optimization to its bottleneck','Context reuse, attention, compilation, memory and serving target different costs.']
+].map(([key,title,subtitle],i)=>({id:'pytorch-day-'+key,kind:'vla',chapter:'PyTorch Day Korea',eyebrow:'PYTORCH DAY KOREA · LLM INFERENCE',title,subtitle,sceneKey:'pytorch-'+key,note:'English native diagram/chart reconstruction of the user-provided PyTorch Day Korea capture '+(i+1)+'. Reported timings and counts belong to the captured talk; they are not new benchmarks. Each capture remains one page, in supplied order.',references:''}));
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='solar-jpeg-10')+1,0,...pytorchDaySlides);
