@@ -276,3 +276,9 @@ window.POSTDOC_CONTENT_REVISION = 62;
 window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='pytorch-day-vla-denoising')+1,0,{
  id:'pytorch-day-still-hungry',kind:'chapter',chapter:'PyTorch Day Korea',sceneKey:'chapter-title',title:'I’m still hungry.',number:'',eyebrow:'',subtitle:'',references:''
 });
+
+window.POSTDOC_REVISION_62_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 63;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='pytorch-day-still-hungry'),{
+ title:'There’s still more to explore.\nWhat about training?',sceneKey:'training-transition'
+});

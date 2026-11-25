@@ -49,3 +49,7 @@ const configs={
 };
 for(const [key,c] of Object.entries(configs))window.VLA_SCENES[key]={render:c.render,maxStep:c.maxStep,update(el,n,editing){const step=editing?c.maxStep:n;el.classList.add('pytorch-day-slide');el.dataset.pyScene=key;el.querySelectorAll('[data-py-after]').forEach(g=>{const on=Number(g.dataset.pyAfter)<=step;g.classList.toggle('py-shown',on);g.setAttribute('aria-hidden',String(!on));});el.querySelectorAll('[data-py-panel]').forEach(panel=>{panel.hidden=Number(panel.dataset.pyPanel)!==step;});el.querySelectorAll('[data-py-tab]').forEach(tab=>tab.classList.toggle('py-current',Number(tab.dataset.pyTab)===step));el.querySelector('.scene-state').textContent=c.states[step];const b=el.querySelector('[data-scene-next]');b.textContent=c.next[step];b.disabled=editing;}};
 })();
+
+window.VLA_SCENES['training-transition']={
+ render:(s,e)=>`<div class="chapter-title-main explore-training-main">${e('title',s.title,'h1')}</div>`,maxStep:0,update:()=>{}
+};
