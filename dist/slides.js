@@ -306,3 +306,137 @@ window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='pytorch-
  title:'Keep CPU–GPU synchronization out of the hot path',subtitle:'Prepare metadata on the host, then reuse it during device execution.',sceneKey:'host-planner',references:'',
  note:'Native English reconstruction of the supplied Implicit D2H and Host Planner captures. Conceptual timelines and illustrative pseudocode, not performance measurements. Primary sources: https://github.com/huggingface/transformers/pull/45396 and https://github.com/huggingface/transformers/pull/47170. PR 45396 supports precomputed vision/audio tensors outside traced regions; PR 47170 computes Flash Attention max sequence length once at model/encoder level and reuses it across attention layers. No claim that every synchronization is eliminated or that a specific installed version includes these changes.'
 });
+window.POSTDOC_REVISION_66_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 67;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-title'),{
+ sceneKey:'paper-title',
+ title:'mmLIP: mmWave Radar-Language Interactive Pretraining via Point Confidence',
+ presenter:'Jeongwan Shin, Jaehyeon Kim, Jae Ho Choi',
+ affiliation:'Accepted at NeurIPS 2026'
+});
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-title'),{
+ sceneKey:'paper-title',
+ title:'RaPhy-AD: Radar-Aware Foundation Model with Explicit Physical Chain-of-Thought for Autonomous Driving',
+ presenter:'Jeongwan Shin, Eunchan Kim, Jaehyeon Kim, Donguk Ko, Seungeun Kang, Jearyong Lee, Jae-Ho Choi',
+ affiliation:'Submitted to ICLR 2027'
+});
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='cover'),{
+ title:'My Postdoctoral Journey',
+ subtitle:'Looking Back, Moving Forward'
+});
+window.POSTDOC_REVISION_67_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 68;
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='research-next-steps')+1,0,{
+ id:'moving-forward',kind:'chapter',sceneKey:'moving-forward',chapter:'Moving Forward',title:'Moving Forward',number:'',eyebrow:'',subtitle:'',references:''
+});
+window.POSTDOC_SLIDES.find(s=>s.id==='cross-domain-question').number='04';
+window.POSTDOC_SLIDES.find(s=>s.id==='seminars').number='05';
+window.POSTDOC_SLIDES.find(s=>s.id==='future').number='06';
+window.POSTDOC_REVISION_68_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 69;
+window.POSTDOC_SLIDES.find(s=>s.id==='seminars').number='';
+window.POSTDOC_SLIDES.find(s=>s.id==='future').number='05';
+window.POSTDOC_REVISION_69_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 70;
+window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-alignment').references='[1] HoloLLM: Multisensory Foundation Model for Language-Grounded Human Sensing and Reasoning, NeurIPS 2025\n[2] RadarLLM: Empowering Large Language Models to Understand Human Motion from Millimeter-wave Point Cloud Sequence, AAAI 2026';
+window.POSTDOC_REVISION_70_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 71;
+window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-ours').title='mmLIP (Ours)';
+window.POSTDOC_REVISION_71_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 72;
+window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-alignment').body='Both rely on an external encoder and LLM-dependent training.\nNeither performs radar–text contrastive learning.';
+window.POSTDOC_REVISION_72_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 73;
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='mmlip-alignment')+1,0,{
+ id:'mmlip-overcome',kind:'vla',sceneKey:'mmlip-overcome',chapter:'mmLIP',eyebrow:'MMLIP · KEY IDEAS',
+ title:'mmLIP: Overcoming the Limitations of Prior Alignment Strategies',
+ subtitle:'Direct, fine-grained, and clutter-aware radar–language pretraining',
+ context:'Preserve radar-specific physical characteristics without relying on external embedding spaces.',
+ gap:'Explicitly align radar points with text tokens independently of LLM training.',
+ idea:'Emphasize semantically relevant radar points while suppressing clutter.',
+ body:'Direct radar–language pretraining without LLM-dependent alignment.\nFine-grained and clutter-aware radar representations.',
+ references:''
+});
+window.POSTDOC_REVISION_73_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 74;
+window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-ours').body='Pre-train a radar-aware encoder, then connect it directly to an LLM.';
+window.POSTDOC_REVISION_74_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 75;
+window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-ours').body='Pre-train a radar-aware encoder, then connect it to an LLM through a trainable projector.';
+window.POSTDOC_REVISION_75_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 76;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-overcome'),{
+ title:'mmLIP: How We Address Existing Limitations',
+ subtitle:'',
+ context:'Directly encode spatial coordinates, Doppler, and reflection intensity.',
+ gap:'Model inter-point dependencies through self-attention and suppress clutter through point confidence weighting.',
+ idea:'Explicitly align radar point tokens with text tokens independently of LLM training.',
+ body:''
+});
+window.POSTDOC_REVISION_76_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 77;
+window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-alignment').references='[1] HoloLLM: Multisensory Foundation Model for Language-Grounded Human Sensing and Reasoning, NeurIPS 2025\n[2] Radar Spectra-Language Model for Automotive Scene Parsing, ICLR 2024\n[3] RadarLLM: Empowering Large Language Models to Understand Human Motion from Millimeter-wave Point Cloud Sequence, AAAI 2026\n[4] RadarDistill: Boosting Radar-based Object Detection Performance via Knowledge Distillation from LiDAR Features, CVPR 2024';
+window.POSTDOC_REVISION_77_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 78;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-motivation'),{
+ idea:'Motivation: Radar directly measures physical quantities that VLMs infer from vision.',
+ body:'How can radar measurements ground VLM reasoning in real-world physics?'
+});
+window.POSTDOC_REVISION_78_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 79;
+window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-table1').body='Direct radar–text alignment keeps radar’s spatial and motion cues, giving more accurate retrieval.';
+window.POSTDOC_REVISION_79_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 80;
+window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-table2').body='Better radar–text alignment carries into the LLM, improving both closed- and open-ended generation.';
+window.POSTDOC_REVISION_80_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 81;
+window.POSTDOC_SLIDES.find(s=>s.id==='mmlip-table2').body='Better radar–text alignment improves LLM performance on both closed- and open-ended tasks.';
+window.POSTDOC_REVISION_81_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 82;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='raphy-architecture'),{
+ context:'RaPhy-AD encodes camera, radar, ego state and commands in one vision-language model.',
+ gap:'It generates an explicit physical rationale before predicting the ego trajectory.'
+});
+window.POSTDOC_REVISION_82_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 83;
+// Remove "Reward numerical correctness, not just fluent answers" (former page 23) for now.
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='raphy-training'),1);
+window.POSTDOC_REVISION_83_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 84;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.sceneKey==='two-stage-training'),{
+ context:'Multi-task supervision teaches radar-aware perception and the reasoning format.',
+ gap:'Deterministic verifiers evaluate sampled responses against physical ground truth.'
+});
+window.POSTDOC_REVISION_84_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 85;
+window.POSTDOC_SLIDES.find(s=>s.id==='robotics-title').sceneKey='robotics-title';
+window.POSTDOC_REVISION_85_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 86;
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='vla-scene-to-action'),{eyebrow:'ROBOTICS · VISION-ONLY BASELINE',title:'Vision Only: Where Is the Hidden Cube?'});
+window.POSTDOC_REVISION_86_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 87;
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='vla-scene-to-action')+1,0,{id:'vla-scene-radar',kind:'vla',sceneKey:'scene-radar-graph',chapter:'Robotics Multi-Sensor VLA',eyebrow:'ROBOTICS · VISION + RADAR',title:'Vision + Radar: Radar Reveals the Hidden Cube',subtitle:'',body:'',references:''});
+window.POSTDOC_REVISION_87_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 88;
+(()=>{const S=window.POSTDOC_SLIDES,take=id=>{const i=S.findIndex(s=>s.id===id);return i<0?null:S.splice(i,1)[0];};const moved=['vla-3d-encoder','vla-radar-vla-proposal'].map(take).filter(Boolean).map(s=>Object.assign(s,{chapter:'Appendix'}));S.push({id:'appendix',kind:'section',chapter:'Appendix',eyebrow:'APPENDIX',title:'Appendix',subtitle:''},...moved);})();
+window.POSTDOC_REVISION_88_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 89;
+window.POSTDOC_SLIDES.find(s=>s.id==='cross-domain-question').title='How Do Leading Tech Companies\nApproach These Challenges?';
+window.POSTDOC_REVISION_89_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 90;
+// Pages 34-36 merged: all three photos on the LeKiwi page, then point cloud and range-azimuth map.
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='vla-lekiwi-configuration'),{sceneKey:'lekiwi-observations',sourceLabel:'VLA.pptx · Slides 4–6 · Original setup, experiment and radar captures'});
+window.POSTDOC_SLIDES=window.POSTDOC_SLIDES.filter(s=>!['vla-radar-validation','vla-multi-target'].includes(s.id));
+window.POSTDOC_REVISION_90_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 91;
+window.POSTDOC_SLIDES=window.POSTDOC_SLIDES.filter(s=>s.id!=='vla-vlm-instructions');
+window.POSTDOC_REVISION_91_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 92;
+window.POSTDOC_SLIDES=window.POSTDOC_SLIDES.filter(s=>s.id!=='vla-agent-distillation');
+window.POSTDOC_REVISION_92_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 93;
+// Page 36: one ASTRA scenario, fetch a package from E4 412.
+Object.assign(window.POSTDOC_SLIDES.find(s=>s.id==='vla-agent-lekiwi'),{sceneKey:'astra-delivery',eyebrow:'ROBOTICS · ASTRA AGENT SCENARIO',title:'ASTRA in the Loop: Fetch a Package from E4 412',subtitle:''});
+window.POSTDOC_REVISION_93_SLIDES = JSON.parse(JSON.stringify(window.POSTDOC_SLIDES));
+window.POSTDOC_CONTENT_REVISION = 94;
+window.POSTDOC_SLIDES.splice(window.POSTDOC_SLIDES.findIndex(s=>s.id==='vla-agent-lekiwi')+1,0,{id:'vla-lekiwi-drama',kind:'vla',sceneKey:'lekiwi-drama',chapter:'Robotics Multi-Sensor VLA',eyebrow:'ROBOTICS · LEKIWI IN ACTION',title:'LeKiwi: Our Growth Drama',subtitle:'',body:'',references:''});

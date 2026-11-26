@@ -1,21 +1,22 @@
 /* PPT slide 6: reveal the original architecture in computational order.
-   Every token on the three VLM input streams has its own click step. */
+   Each VLM input stream (visual, radar, text tokens) appears in one click. */
 (() => {
  'use strict';
  const {layer,tools,update}=window.SOURCE_REVEALS;
  const regions=[];
  const add=(description,rects)=>regions.push({description,rects});
+ add('Blank start',[]);
  add('Camera, radar, ego state and navigation command',[[0,0,154,102],[0,103,162,206],[0,326,221,145]]);
  add('Vision Encoder: encode camera frames',[[153,12,161,88],[310,49,350,14]]);
- [7,32,57,81,106,130,154].forEach((y,i)=>add(`Visual token ${i+1} / 7`,[[660,y,27,22]]));
+ add('Visual tokens',[7,32,57,81,106,130,154].map(y=>[660,y,27,22]));
  add('Radar: point embedding with Point MLP',[[162,117,117,191],[105,307,178,24]]);
  add('Radar: spatial self-attention within each frame',[[279,117,119,191]]);
  add('Radar: temporal Transformer and frame tokens',[[383,77,166,229],[380,308,170,29]]);
  add('Radar: polar queries and Polar-Time Readout',[[548,63,113,245],[548,308,112,29]]);
- [178,203,227,252,277,301,326].forEach((y,i)=>add(`Radar token ${i+1} / 7`,[[660,y,27,23]]));
+ add('Radar tokens',[178,203,227,252,277,301,326].map(y=>[660,y,27,23]));
  add('Physical-Aware Tokenizer: bind each value to its unit',[[219,342,329,129]]);
  add('Text Encoder: encode physical quantities and command',[[548,341,112,130]]);
- [347,371,395,419,443].forEach((y,i)=>add(`Text token ${i+1} / 5`,[[660,y,27,24]]));
+ add('Text tokens',[347,371,395,419,443].map(y=>[660,y,27,24]));
  add('Feed the visual, radar and text tokens into the VLM',[[689,0,120,471]]);
  add('Generate the structured rationale: command',[[808,0,385,56]]);
  add('Generate the structured rationale: ego state',[[808,56,385,26]]);
