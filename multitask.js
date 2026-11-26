@@ -22,9 +22,40 @@
   }
   function render(s,editable){
     const id='instruction-'+s.id.replace(/[^a-z0-9-]/gi,'');
-    return `<div class="alignment-heading">${editable('title',s.title,'h1','alignment-title')}${editable('subtitle',s.subtitle,'p','alignment-subtitle')}</div><div class="instruction-layout"><figure class="lunge-input instruction-capture" data-demo-interactive><div class="lunge-visual"><img class="lunge-capture" src="assets/front-lunge-capture.png" alt="Same captured Front Lunge radar view as slide 8, fixed at 5.9 seconds with the left leg active"></div><figcaption>Front Lunge · Left leg</figcaption><span class="instruction-capture-tag">Captured view · 5.9 s</span><span class="instruction-fixed-label">Same radar input</span></figure><div class="instruction-workspace"><div class="instruction-selector" role="tablist" aria-label="Text instruction task">${tasks.map((t,i)=>`<button id="${id}-tab-${i}" class="instruction-tab" role="tab" aria-selected="${i===0}" aria-controls="${id}-panel-${i}" tabindex="${i?'-1':'0'}" data-instruction-task="${i}">${t.name}</button>`).join('')}</div><div class="instruction-task-panels">${tasks.map((t,i)=>panel(s,t,i,id,editable)).join('')}</div><p class="instruction-example-note">Instruction examples select recorded demo responses.</p></div></div><p class="multitask-source-note">Same Front Lunge example · mmFI S04/9 · Train split · Source prediction: frame 221 (5.5 s)</p><div class="instruction-takeaway">${editable('body',s.body,'p')}</div><div class="alignment-tools"><button class="scene-button" data-scene-reset>Reset</button><span class="scene-state" aria-live="polite"></span><button class="scene-button scene-advance" data-scene-next>Next instruction</button><a class="scene-button lunge-source" href="${escape(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">Demo source</a></div>`;
+    return `<div class="alignment-heading">${editable('title',s.title,'h1','alignment-title')}${editable('subtitle',s.subtitle,'p','alignment-subtitle')}</div><div class="instruction-layout"><figure class="lunge-input instruction-capture" data-demo-interactive><div class="lunge-visual"><canvas class="lunge-canvas" aria-label="Recorded mmFI Front Lunge radar and ground-truth skeleton replay"></canvas></div><figcaption>Front Lunge · Left leg</figcaption><span class="instruction-capture-tag">Captured view · 5.9 s</span><span class="instruction-fixed-label">Same radar input</span><input class="lunge-timeline" type="range" min="0" max="99" value="0" aria-label="Radar replay frame"><span class="lunge-frame-label">0.0 s · Frame 1 / 100</span></figure><div class="instruction-workspace"><div class="instruction-selector" role="tablist" aria-label="Text instruction task">${tasks.map((t,i)=>`<button id="${id}-tab-${i}" class="instruction-tab" role="tab" aria-selected="${i===0}" aria-controls="${id}-panel-${i}" tabindex="${i?'-1':'0'}" data-instruction-task="${i}">${t.name}</button>`).join('')}</div><div class="instruction-task-panels">${tasks.map((t,i)=>panel(s,t,i,id,editable)).join('')}</div><p class="instruction-example-note">Instruction examples select recorded demo responses.</p></div></div><p class="multitask-source-note">Same Front Lunge example · mmFI S04/9 · Train split · Source prediction: frame 221 (5.5 s)</p><div class="instruction-takeaway">${editable('body',s.body,'p')}</div><div class="alignment-tools"><button class="scene-button" data-scene-reset>Reset</button><span class="scene-state" aria-live="polite"></span><button class="scene-button scene-advance" data-scene-next>Next instruction</button><a class="scene-button lunge-source" href="${escape(s.sourceUrl)}" target="_blank" rel="noopener noreferrer">Demo source</a></div>`;
   }
+  const replays=new WeakMap();
+  function label(el,st){const t=el.querySelector('.lunge-timeline'),l=el.querySelector('.lunge-frame-label');if(t&&document.activeElement!==t)t.value=st.index;if(l)l.textContent=`${(st.index/10).toFixed(1)} s · Frame ${st.index+1} / ${D.frames.length}`;}
+  function replay(el){
+    let st=replays.get(el);
+    if(!st){st={data:D,index:0,az:D.render.view.azim,el:D.render.view.elev,last:0,running:false};replays.set(el,st);}
+    const timeline=el.querySelector('.lunge-timeline');
+    if(timeline&&!timeline.dataset.ready){timeline.dataset.ready='1';
+      timeline.oninput=e=>{st.paused=true;st.index=Number(e.target.value);label(el,st);if(window.LUNGE_DRAW)window.LUNGE_DRAW(el,st);};
+      timeline.onchange=()=>setTimeout(()=>{st.paused=false;},800);
+      ['pointerdown','click'].forEach(t=>timeline.addEventListener(t,e=>e.stopPropagation()));}
+    const canvas=el.querySelector('.lunge-canvas');
+    if(canvas&&!canvas.dataset.dragReady){canvas.dataset.dragReady='1';let drag=null;
+      canvas.onpointerdown=e=>{e.stopPropagation();drag={x:e.clientX,y:e.clientY,az:st.az,el:st.el};canvas.setPointerCapture(e.pointerId);};
+      canvas.onpointermove=e=>{if(!drag)return;st.az=drag.az+(e.clientX-drag.x)*.5;st.el=Math.max(-70,Math.min(70,drag.el+(e.clientY-drag.y)*.4));if(window.LUNGE_DRAW)window.LUNGE_DRAW(el,st);};
+      canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+      canvas.onclick=e=>e.stopPropagation();}
+    if(st.running)return;
+    const tick=t=>{
+      if(!el.isConnected||!el.classList.contains('active')||document.hidden){st.running=false;st.last=0;return;}
+      if(!st.last)st.last=t;const n=Math.floor((t-st.last)/100);
+      if(st.paused){st.last=0;requestAnimationFrame(tick);return;}
+      if(n){st.index=(st.index+n)%D.frames.length;st.last+=n*100;}
+      label(el,st);
+      if(window.LUNGE_DRAW)window.LUNGE_DRAW(el,st);
+      requestAnimationFrame(tick);
+    };
+    st.running=true;requestAnimationFrame(tick);
+  }
+  const resumeReplay=()=>setTimeout(()=>{const el=document.querySelector('.slide.active.mmlip-multitask');if(el)replay(el);},120);
+  window.addEventListener('hashchange',resumeReplay);document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeReplay();});
   function update(el,step,editing){
+    setTimeout(()=>replay(el),60);
     const index=Math.max(0,Math.min(tasks.length-1,step));el.dataset.build=String(index);
     el.querySelectorAll('[data-task-panel]').forEach(panel=>{panel.hidden=Number(panel.dataset.taskPanel)!==index;});
     el.querySelectorAll('[data-instruction-task]').forEach(button=>{const selected=Number(button.dataset.instructionTask)===index;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;});

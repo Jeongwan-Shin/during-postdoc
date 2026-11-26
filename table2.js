@@ -14,14 +14,14 @@
   const column=(t,metric)=>t<2?t:2+(t-2)*2+(metric==='judge'?1:0);
   const metricName=(t,metric)=>t<2?'Accuracy (%)':metric==='judge'?'LLM-as-Judge':'METEOR (%)';
   function chart(){
-    return `<svg class="retrieval-chart generation-chart" viewBox="0 0 1100 244" role="group" aria-label="Table 2 language generation comparison">
+    return `<svg class="retrieval-chart generation-chart" viewBox="0 0 1100 316" role="group" aria-label="Table 2 language generation comparison">
       <text x="262" y="22" text-anchor="middle" class="retrieval-direction">Closed-ended · Accuracy (%)</text><text x="775" y="22" text-anchor="middle" class="retrieval-direction" data-generation-open-label>Open-ended · METEOR (%)</text>
       <text x="64" y="42" class="retrieval-axis-title">Score</text>
-      ${[0,20,40,60,80,100].map(v=>`<line x1="65" x2="1085" y1="${204-v*1.5}" y2="${204-v*1.5}" class="retrieval-grid ${v===0?'retrieval-baseline':''}"/><text x="53" y="${209-v*1.5}" text-anchor="end" class="retrieval-axis-label">${v}</text>`).join('')}
-      <line x1="467" x2="467" y1="14" y2="236" class="retrieval-divider"/>
+      ${[0,20,40,60,80,100].map(v=>`<line x1="65" x2="1085" y1="${276-v*2.2}" y2="${276-v*2.2}" class="retrieval-grid ${v===0?'retrieval-baseline':''}"/><text x="53" y="${281-v*2.2}" text-anchor="end" class="retrieval-axis-label">${v}</text>`).join('')}
+      <line x1="467" x2="467" y1="14" y2="308" class="retrieval-divider"/>
       ${tasks.map((task,t)=>{
         const x=160+t*205;
-        return methods.map((m,j)=>`<g data-result-series="${j}" data-result-task="${t}" tabindex="0" role="button" aria-expanded="false" aria-label="${esc(m.name)}: ${task}"><rect class="retrieval-hit-area" x="${x+(j-1.5)*37-17}" y="48" width="34" height="161" fill="transparent"/><rect class="retrieval-bar" x="${x+(j-1.5)*37-13.5}" y="204" width="27" height="0" rx="2" fill="${m.color}"/><text class="retrieval-value" x="${x+(j-1.5)*37}" y="196" text-anchor="middle" fill="${m.color}"></text></g>`).join('')+`<text x="${x}" y="230" text-anchor="middle" class="retrieval-task-label">${task}</text>`;
+        return methods.map((m,j)=>`<g data-result-series="${j}" data-result-task="${t}" tabindex="0" role="button" aria-expanded="false" aria-label="${esc(m.name)}: ${task}"><rect class="retrieval-hit-area" x="${x+(j-1.5)*37-17}" y="48" width="34" height="228" fill="transparent"/><rect class="retrieval-bar" x="${x+(j-1.5)*37-13.5}" y="276" width="27" height="0" rx="2" fill="${m.color}"/><text class="retrieval-value" x="${x+(j-1.5)*37}" y="268" text-anchor="middle" fill="${m.color}"></text></g>`).join('')+`<text x="${x}" y="302" text-anchor="middle" class="retrieval-task-label">${task}</text>`;
       }).join('')}
     </svg>`;
   }
@@ -63,7 +63,7 @@
     el.querySelector('.generation-chart').setAttribute('aria-label',`Table 2: ${backbone.name}, ${backbone.parameters} ${backbone.type}. Closed-ended accuracy and open-ended ${model.metric==='judge'?'LLM-as-Judge':'METEOR'} scores.`);
     el.querySelectorAll('[data-result-series]').forEach(g=>{
       const j=Number(g.dataset.resultSeries),t=Number(g.dataset.resultTask),v=backbone.values[j][column(t,model.metric)],bar=g.querySelector('.retrieval-bar'),label=g.querySelector('text');
-      bar.setAttribute('y',204-v*1.5);bar.setAttribute('height',v*1.5);bar.dataset.value=String(v);label.setAttribute('y',196-v*1.5);label.textContent=fmt(v);
+      bar.setAttribute('y',276-v*2.2);bar.setAttribute('height',v*2.2);bar.dataset.value=String(v);label.setAttribute('y',268-v*2.2);label.textContent=fmt(v);
       g.setAttribute('aria-label',`${methods[j].name} · ${t<2?'Closed-ended':'Open-ended'} ${tasks[t]}: ${fmt(v)} ${metricName(t,model.metric)}. Show method details.`);
       g.onpointerenter=e=>{if(e.pointerType==='mouse'&&!model.suppressHover)show(j,t);};g.onfocus=()=>{if(!model.pinned)show(j,t);};g.onclick=()=>pin(j,t);
       g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pin(j,t);}if(e.key==='Escape'){e.preventDefault();close(true);}};

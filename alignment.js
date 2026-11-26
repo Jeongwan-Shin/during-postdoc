@@ -3,7 +3,7 @@
    The original image is used only by the separate reference dialog.
    Step-driven progression is adapted from the referenced PyTorch Day deck. */
 (() => {
-  const stages=['Vision · Radar observations','Vision · MLP input encoder','Vision · Vision and text encoders','Vision · Language-model connection','Vision · Mapping into vision space','Vision-based alignment complete','Projector · Radar observations','Projector · LiDAR input encoder','Projector · Projector and text encoder','Projector · Language-model connection','Projector · Mapping into projector space','Projector-based alignment complete','Comparison complete'];
+  const stages=['Title only','Vision · Radar observations','Vision · MLP input encoder','Vision · Vision and text encoders','Vision · Language-model connection','Vision · Mapping into vision space','Vision-based alignment complete','Projector · Radar observations','Projector · Tokenizer','Projector · Projector and text encoder','Projector · Language-model connection','Projector · Mapping into projector space','Projector-based alignment complete','Comparison complete'];
   const C={ink:'#182a3b',muted:'#6e7e8d',line:'#97a8b7',vision:'#78ad73',visionLight:'#e7f0e1',projector:'#a867ac',projectorLight:'#eee0f0',cream:'#fff3c8',coral:'#df796b',blue:'#418cb6'};
   const doppler=['#f0c830','#eebd27','#63bfcb','#396cc3','#8a69c5','#d9e2e8'];
   const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -36,12 +36,13 @@
     const base=[[88,331],[140,343],[185,331]],dest=[[89,216],[136,195],[167,231]];
     const pointPaths=base.map(([x,y],i)=>edge(`M${x} ${y}L${dest[i][0]} ${dest[i][1]}`,4,id,'mapping-flow')).join('');
     const points=base.map(([x,y],i)=>`<g class="space-point" data-space-point="${i}" data-dx="${dest[i][0]-x}" data-dy="${dest[i][1]-y}" style="--delay:${i*90}ms;--map-x:${dest[i][0]-x}px;--map-y:${dest[i][1]-y}px"><circle cx="${x}" cy="${y}" r="7" fill="${doppler[i]}"/><circle class="embedding-point" cx="${x}" cy="${y}" r="7" fill="${accent}"/></g>`).join('');
-    const travelers=doppler.map((col,i)=>`<g class="motion-traveler" data-traveler="${i}" style="--delay:${i*55}ms"><rect x="${302+i*23}" y="374" width="14" height="14" fill="${col}"/><rect class="feature-color" x="${302+i*23}" y="374" width="14" height="14" fill="${accent}"/></g>`).join('');
-    const cues=vision?['Doppler','Intensity','Sparse structure']:['Motion','Geometry bias','Reflection'];
-    const cueText=cues.map((t,i)=>`<g transform="translate(26 ${78+i*21})"><path d="M0-7L8 1M8-7L0 1" class="cue-cross"/>${txt(16,0,t,15)}</g>`).join('');
+    const travelers=doppler.map((col,i)=>`<g class="motion-traveler" data-traveler="${i}" style="--delay:${i*55}ms"><rect x="${302+i*23}" y="374" width="14" height="14" fill="${col}"/>${vision?'':`<rect class="tokenized-color" x="${302+i*23}" y="374" width="14" height="14" fill="#b3bcc6"/>`}<rect class="feature-color" x="${302+i*23}" y="374" width="14" height="14" fill="${accent}"/></g>`).join('');
+    const cues=vision?['Doppler Information','Reflection Intensity','Sparse Structural Reasoning']:['Doppler Information','Geometry bias','Reflection Intensity'];
+    const cueKeys={'Geometry bias':'geometry-bias','Doppler Information':'doppler-information','Reflection Intensity':'reflection-intensity','Sparse Structural Reasoning':'sparse-structural-reasoning'};
+    const cueText=cues.map((t,i)=>`<g transform="translate(26 ${78+i*21})"${cueKeys[t]?` data-cue="${cueKeys[t]}" class="cue-link" role="button" tabindex="0" aria-label="Explain ${t}"`:''}><path d="M0-7L8 1M8-7L0 1" class="cue-cross"/>${txt(16,0,t,15)}</g>`).join('');
     return `<svg class="motion-panel" data-panel="${type}" viewBox="0 0 590 430" role="group" aria-label="${title}, animated radar-to-language mapping" xmlns="http://www.w3.org/2000/svg">
       <defs><marker id="${id}-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${C.line}"/></marker><marker id="${id}-training-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#dbb85f"/></marker></defs>
-      ${txt(295,27,title,23,'text-anchor="middle" class="motion-panel-title"')}
+      ${txt(295,27,title+(vision?' [1,2]':' [3,4]'),23,'text-anchor="middle" class="motion-panel-title"')}
       ${grid()}${space(type)}${pointPaths}
       <g class="radar-clutter"><rect x="44" y="339" width="12" height="12" rx="2"/><rect x="169" y="355" width="12" height="12" rx="2"/></g>
       <g class="radar-source-targets" role="group" aria-label="Original target points retained in radar measurements">${base.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="7" fill="${doppler[i]}"/>`).join('')}</g>
@@ -49,18 +50,18 @@
       <g class="radar-object-key" aria-label="Colored circles are targets; gray squares are clutter"><circle cx="42" cy="389" r="5" fill="#eebd27"/>${txt(53,394,'Target',13)}<rect x="123" y="384" width="10" height="10" rx="2" fill="#edf1f5" stroke="#9dabb7"/>${txt(140,394,'Clutter',13)}</g>${txt(145,416,'Radar measurements',14,'text-anchor="middle" class="motion-muted"')}
       ${edge('M370 374V344',1,id)}${edge('M370 295V268',2,id)}${edge('M370 215V148',3,id)}
       ${edge('M515 295V265',2,id)}${edge('M515 220V148',3,id)}${edge('M510 95V74',3,id)}
-      ${block(294,295,146,48,vision?'MLP':'LiDAR|Encoder',vision?'#f9e6e0':'#fff0b3',vision,1)}
+      ${block(294,295,146,48,vision?'MLP':'LiDAR Encoder|or Tokenizer',vision?'#f9e6e0':'#e3e7ec',vision,1)}
       ${block(294,215,146,48,vision?'Vision|Encoder':'Projector',vision?C.visionLight:C.projectorLight,!vision,2)}
       ${block(465,220,108,45,'Text|Encoder','#fff5d6',false,2)}
       ${tokenRow([480,499,518,537,556],174,['#fff1bd'],3)}
       ${block(260,95,313,49,'Large Language Model',C.cream,false,3)}
-      ${layer(3,`<rect x="470" y="45" width="85" height="28" rx="6" fill="#dceff7"/>${txt(512,64,'Generated text',12,'text-anchor="middle"')}`,'Generated text')}
+      ${layer(3,`<rect x="459" y="44" width="106" height="30" rx="6" fill="#dceff7"/>${txt(512,64,'Generated text',14,'text-anchor="middle"')}`,'Generated text')}
       <g class="text-prompt-mark"><rect x="488" y="293" width="55" height="30" rx="7" fill="#fff5d4"/>${txt(515,315,'Hₜ',22,'text-anchor="middle" class="motion-math"')}${txt(515,343,'Text prompt',13,'text-anchor="middle" class="text-prompt-caption"')}</g>
       ${layer(1,doppler.map((col,i)=>i===5?`<rect x="${302+i*23}" y="374" width="14" height="14" rx="2" fill="${col}"/>`:`<circle cx="${309+i*23}" cy="381" r="7" fill="${col}"/>`).join(''),'Radar input points')}
-      ${tokenRow([309,332,355,378,401,424],281,doppler,3)}
+      ${tokenRow([309,332,355,378,401,424],281,vision?doppler:['#b3bcc6'],3)}
       ${travelers}
       ${txt(367,413,'𝒫',23,'text-anchor="middle" class="motion-math"')}
-      ${layer(5,`<rect x="13" y="55" width="195" height="72" rx="4" fill="${vision?'#edf4e7':'#fff1c6'}"/>${cueText}`,'Radar-specific cues at risk')}
+      ${layer(5,`<rect x="13" y="55" width="236" height="72" rx="4" fill="${vision?'#edf4e7':'#fff1c6'}"/>${cueText}`,'Radar-specific cues at risk')}
       ${layer(5,`<path class="training-line" pathLength="1" d="M585 360V100" marker-end="url(#${id}-training-arrow)"/>${txt(584,235,'LLM-dependent training',12,'text-anchor="middle" transform="rotate(-90 584 235)" class="training-label"')}`,'LLM-dependent training')}
       <g class="motion-legend">${flame(302,422)}${txt(315,427,'Trainable',11)}${frost(393,422)}${txt(406,427,'Frozen',11)}</g>
     </svg>`;
@@ -73,8 +74,9 @@
       <div class="alignment-tools"><button class="scene-button" data-scene-reset>Reset</button><span class="scene-state" aria-live="polite"></span><button class="scene-button scene-advance" data-scene-next>Reveal next</button><button class="scene-button original-figure" data-original-figure>Original Figure 1</button></div>`;
   }
   function update(el,step,editing){
-    const displayStep=editing?12:step;
+    const blank=!editing&&step===0,displayStep=editing?12:Math.max(0,step-1);
     el.dataset.build=String(displayStep);
+    const viewport=el.querySelector('.alignment-viewport');if(viewport){viewport.classList.toggle('alignment-blank',blank);viewport.setAttribute('aria-hidden',String(blank));}
     const offsets=[0,-25,-106,-214,-214,-214];
     el.querySelectorAll('[data-panel]').forEach(panel=>{
       const vision=panel.dataset.panel==='vision';

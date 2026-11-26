@@ -10,14 +10,14 @@
   const state=new WeakMap();
   const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function chart(){
-    return `<svg class="retrieval-chart" viewBox="0 0 1100 244" role="group" aria-label="Table 1: Recall at 10 for three alignment strategies across four zero-shot retrieval tasks">
+    return `<svg class="retrieval-chart" viewBox="0 0 1100 316" role="group" aria-label="Table 1: Recall at 10 for three alignment strategies across four zero-shot retrieval tasks">
       <text x="448" y="22" text-anchor="middle" class="retrieval-direction">Radar → Text</text><text x="952" y="22" text-anchor="middle" class="retrieval-direction">Text → Radar</text>
       <text x="64" y="42" class="retrieval-axis-title">Recall (%)</text>
-      ${[0,10,20,30,40,50,60].map(v=>`<line x1="76" x2="1080" y1="${204-v*2.5}" y2="${204-v*2.5}" class="retrieval-grid ${v===0?'retrieval-baseline':''}"/><text x="61" y="${209-v*2.5}" text-anchor="end" class="retrieval-axis-label">${v}</text>`).join('')}
-      <line x1="826" x2="826" y1="14" y2="236" class="retrieval-divider"/>
+      ${[0,10,20,30,40,50,60].map(v=>`<line x1="76" x2="1080" y1="${276-v*3.7}" y2="${276-v*3.7}" class="retrieval-grid ${v===0?'retrieval-baseline':''}"/><text x="61" y="${281-v*3.7}" text-anchor="end" class="retrieval-axis-label">${v}</text>`).join('')}
+      <line x1="826" x2="826" y1="14" y2="308" class="retrieval-divider"/>
       ${tasks.map((task,t)=>{
         const x=196+t*252;
-        return series.map((s,j)=>{const v=s.values[10][t],bx=x+(j-1)*49-19;return `<g data-result-series="${j}" data-result-task="${t}" tabindex="0" role="button" aria-expanded="false" aria-label="${escape(s.name)} · ${t===3?'Text to radar':'Radar to text'} ${task}: ${v.toFixed(2)}%. Show method details."><rect class="retrieval-hit-area" x="${bx-4}" y="48" width="46" height="161" fill="transparent"/><rect class="retrieval-bar" x="${bx}" y="${204-v*2.5}" width="38" height="${v*2.5}" rx="2" fill="${s.color}" data-value="${v}"/><text class="retrieval-value" x="${bx+19}" y="${196-v*2.5}" text-anchor="middle" fill="${s.color}">${v.toFixed(2)}</text></g>`;}).join('')+`<text x="${x}" y="230" text-anchor="middle" class="retrieval-task-label">${task}</text>`;
+        return series.map((s,j)=>{const v=s.values[10][t],bx=x+(j-1)*49-19;return `<g data-result-series="${j}" data-result-task="${t}" tabindex="0" role="button" aria-expanded="false" aria-label="${escape(s.name)} · ${t===3?'Text to radar':'Radar to text'} ${task}: ${v.toFixed(2)}%. Show method details."><rect class="retrieval-hit-area" x="${bx-4}" y="48" width="46" height="228" fill="transparent"/><rect class="retrieval-bar" x="${bx}" y="${276-v*3.7}" width="38" height="${v*3.7}" rx="2" fill="${s.color}" data-value="${v}"/><text class="retrieval-value" x="${bx+19}" y="${268-v*3.7}" text-anchor="middle" fill="${s.color}">${v.toFixed(2)}</text></g>`;}).join('')+`<text x="${x}" y="302" text-anchor="middle" class="retrieval-task-label">${task}</text>`;
       }).join('')}
     </svg>`;
   }
@@ -57,8 +57,8 @@
     el.querySelectorAll('[data-result-series]').forEach(g=>{
       const j=Number(g.dataset.resultSeries),t=Number(g.dataset.resultTask),v=series[j].values[k][t];
       const bar=g.querySelector('.retrieval-bar'),label=g.querySelector('text');
-      bar.setAttribute('y',204-v*2.5);bar.setAttribute('height',v*2.5);bar.dataset.value=String(v);
-      label.setAttribute('y',196-v*2.5);label.textContent=v.toFixed(2);
+      bar.setAttribute('y',276-v*3.7);bar.setAttribute('height',v*3.7);bar.dataset.value=String(v);
+      label.setAttribute('y',268-v*3.7);label.textContent=v.toFixed(2);
       g.setAttribute('aria-label',`${series[j].name} · ${t===3?'Text to radar':'Radar to text'} ${tasks[t]}: ${v.toFixed(2)}%. Show method details.`);
       g.onpointerenter=e=>{if(e.pointerType==='mouse'&&!model.suppressHover)show(j,t);};
       g.onfocus=()=>{if(!model.pinned)show(j,t);};
