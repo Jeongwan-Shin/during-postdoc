@@ -7,7 +7,7 @@
 
   function encoderArt(){
     const keys=[['x','#f3f5f8','#8d9aab'],['y','#f3f5f8','#8d9aab'],['z','#f3f5f8','#8d9aab'],['d','#e6eefc',C.blue],['s','#fdf0e1',C.orange]];
-    const boxes=keys.map(([k,f,s],i)=>`<g class="ms-pop" style="--d:${.1+i*.08}s"><rect x="${48+i*44}" y="6" width="36" height="34" rx="6" fill="${f}" stroke="${s}" stroke-width="2"/>${t(66+i*44,30,k,19,'text-anchor="middle" font-weight="600"')}</g>`).join('');
+    const boxes=keys.map(([k,f,s],i)=>`<g class="ms-pop" style="--d:${.1+i*.08}s"><rect x="${48+i*44}" y="6" width="36" height="34" rx="6" fill="${f}" stroke="${s}" stroke-width="2"/>${t(66+i*44,30,k,19,'text-anchor="middle" font-weight="600"')}${k==='d'||k==='s'?t(66+i*44,55,k==='d'?'Doppler':'Intensity',10,`text-anchor="middle" font-weight="600" fill="${s}"`):''}</g>`).join('');
     return `<svg class="ms-art" viewBox="0 0 300 120" role="img" aria-label="x, y, z, Doppler and intensity fed directly into a radar-specific encoder" xmlns="http://www.w3.org/2000/svg">
       ${boxes}
       <g class="ms-fade" style="--d:.55s"><path d="M150 46V64" stroke="#7d8b9b" stroke-width="2"/><path d="M144 58L150 66L156 58" fill="none" stroke="#7d8b9b" stroke-width="2"/></g>

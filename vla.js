@@ -103,9 +103,10 @@ window.VLA_SCENES['cross-domain-question']={
 
 /* Paper title chapter: full title, authors and venue. */
 window.VLA_SCENES['paper-title']={
- render:(s,edit)=>`<div class="chapter-title-main paper-title-main">${edit('title',s.title,'h1')}${edit('presenter',s.presenter,'p','paper-authors')}${edit('affiliation',s.affiliation,'p',/accepted/i.test(s.affiliation||'')?'paper-venue':'paper-venue pending')}</div>`,
+ render:(s,edit)=>`<div class="chapter-title-main paper-title-main">${edit('title',s.title,'h1')}${edit('presenter',s.presenter,'p','paper-authors')}<div class="paper-venue-row">${edit('affiliation',s.affiliation,'p',/accepted/i.test(s.affiliation||'')?'paper-venue':'paper-venue pending')}${/accepted/i.test(s.affiliation||'')?'':`<span class="plea" aria-label="Please accept"><img class="plea-face" src="assets/plea/plea-face.png?r=2" alt=""><span class="plea-text">${'Please Accept'.split('').map((c,i)=>`<span style="--i:${i}">${c===' '?'&nbsp;':c}</span>`).join('')}</span></span>`}</div>${s.projectUrl?`<p class="paper-project">Project page: <a href="${s.projectUrl}" target="_blank" rel="noopener noreferrer">${s.projectUrl}</a></p>`:''}</div>`,
  maxStep:0,update:()=>{}
 };
+window.VLA_SCENES['paper-title-plea']={render:window.VLA_SCENES['paper-title'].render,maxStep:1,update:(el,step,editing)=>{el.classList.toggle('plea-on',!editing&&step>=1);}};
 
 /* Section divider between Looking Back and Moving Forward, with a breathing scale motion. */
 window.VLA_SCENES['moving-forward']={
