@@ -94,7 +94,7 @@
 
  // Step 1-c: one point -> 8-D feature.
  const chips=[['x','Cartesian',C.gray,'#8d9aab'],['y','Cartesian',C.gray,'#8d9aab'],['r','Range',C.blueL,C.blue],['sin θ','Azimuth',C.goldL,C.orange],['cos θ','Azimuth',C.goldL,C.orange],['v<tspan baseline-shift="super" font-size="12">rad</tspan>','Radial velocity',C.greenL,C.green],['Δv<tspan baseline-shift="super" font-size="12">dop</tspan>','Doppler residual',C.greenL,C.green],['ρ','RCS',C.purpleL,C.purple]];
- function chipRow(x,y,w,h,size,anim){return chips.map(([k,,f,s],i)=>`<g class="${anim?'re-drop':''}" ${d(.5+i*.1)}>${box(x+i*(w+8),y,w,h,f,s,7,1.6)}${tc(x+i*(w+8)+w/2,y+h/2+7,k,size,C.ink,'font-weight="600"')}</g>`).join('');}
+ function chipRow(x,y,w,h,size,anim){return chips.map(([k,,f,s],i)=>{const g=`${box(x+i*(w+8),y,w,h,f,s,7,1.6)}${tc(x+i*(w+8)+w/2,y+h/2+7,k,size,C.ink,'font-weight="600"')}`;return `<g class="${anim?'re-drop':''}" ${d(.5+i*.1)}>${/^(sin|cos)/.test(k)?`<g data-cue="polar-sincos" class="cue-link" role="button" tabindex="0" aria-label="Why add sin θ and cos θ?">${g}</g>`:g}</g>`;}).join('');}
  function featView(){
   const w=80,x=(W-(8*w+7*8))/2;
   const groups=[[0,3,'Geometry'],[3,5,'Direction'],[5,7,'Motion'],[7,8,'Reflectivity']];
@@ -118,7 +118,7 @@
    <g class="re-a" ${d(.1)}>${chipRow(x,72,w,32,16,false).replace(/font-size="12"/g,'font-size="10"')}</g>
    ${cells}
    <g class="re-a" ${d(1.3)}><path d="M${x+8*(w+6)+6} ${y}h10V${y+rows*(h+6)+20}h-10" fill="none" stroke="${C.ink}" stroke-width="1.6"/>${t(x+8*(w+6)+26,y+8*(h+6)/2+14,'M',20,C.ink,'font-style="italic" font-weight="600"')}${t(x+8*(w+6)+44,y+8*(h+6)/2+20,'t',13,C.ink,'font-style="italic"')}</g>
-   <g class="re-a" ${d(1.6)}>${math(0,380,W,56,`<mrow>${sub('<mi>𝐗</mi>',mi('t'))}<mo>∈</mo>${R(Mt,'<mn>8</mn>')}<mspace width="1.4em"/><mtext>e.g.</mtext><mspace width=".4em"/>${Mt}<mo>=</mo><mn>500</mn><mo>→</mo>${sub('<mi>𝐗</mi>',mi('t'))}<mo>∈</mo>${R('<mn>500</mn>','<mn>8</mn>')}</mrow>`,28,'class="re-center"')}</g>
+   <g class="re-a" ${d(1.6)}>${math(0,380,W,56,`<mrow>${sub('<mi>𝐗</mi>',mi('t'))}<mo>∈</mo>${R(Mt,'<mn>8</mn>')}<mspace width="1.4em"/><mtext>e.g.</mtext><mspace width=".4em"/>${Mt}<mo>=</mo><mn>512</mn><mo>→</mo>${sub('<mi>𝐗</mi>',mi('t'))}<mo>∈</mo>${R('<mn>512</mn>','<mn>8</mn>')}</mrow>`,28,'class="re-center"')}</g>
    <g class="re-a" ${d(2)}>${tc(W/2,470,'One row per radar point: M<tspan baseline-shift="sub" font-size="12">t</tspan> rows × 8 features.',17,C.muted)}</g>`);
  }
 
@@ -303,12 +303,42 @@
   set('[data-polar-q]','#'+(j*16+i+1));const a=-60+7.5*(i+.5);set('[data-polar-a]',(a>0?'+':a<0?'−':'')+Math.abs(a).toFixed(2)+'°');set('[data-polar-r]',(5+10*j)+' m');
  }
 
+
+ // Step 6-b: the Temporal Transformer output (10 frames x 10 tokens = 100) is read out frame by frame:
+ // 64 learnable polar queries attend to the 10 tokens of frame tau -> 64 polar tokens; 10 frames -> 640.
+ function polarAttnView(id){
+  const gx=42,gy=150,cs=13,gap=3;
+  let grid='';for(let r=0;r<10;r++){grid+=`<g data-pa-in="${r}">${t(gx-8,gy+r*(cs+gap)+11,'t'+r,11,C.muted,'text-anchor="end"')}${[...Array(10)].map((_,c)=>box(gx+c*(cs+gap),gy+r*(cs+gap),cs,cs,'#4aa58a','none',2.5,0,`fill-opacity="${(.45+((r*3+c*7)%5)*.12).toFixed(2)}"`)).join('')}<rect class="pa-hl" x="${gx-4}" y="${gy+r*(cs+gap)-3}" width="${10*(cs+gap)+5}" height="${cs+6}" rx="4" fill="none" stroke="${C.orange}" stroke-width="2.4"/></g>`;}
+  const ox=520;
+  const fanAt=(cx,cy,Rr,cols,stroke='#fff')=>{let f='';const P=(deg,r)=>[cx+r*Math.sin(deg*Math.PI/180),cy-r*Math.cos(deg*Math.PI/180)];for(let i=0;i<16;i++)for(let j=0;j<4;j++){const a1=-60+i*7.5,a2=a1+7.5,r1=j*Rr/4+(j?0:Rr/9),r2=(j+1)*Rr/4;const [x1,y1]=P(a1,r1),[x2,y2]=P(a1,r2),[x3,y3]=P(a2,r2),[x4,y4]=P(a2,r1);f+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r2} ${r2} 0 0 1 ${x3.toFixed(1)} ${y3.toFixed(1)}L${x4.toFixed(1)} ${y4.toFixed(1)}A${r1} ${r1} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${cols[j]}" stroke="${stroke}" stroke-width=".6"/>`;}return f;};
+  // Each frame's 64 polar tokens drawn as a fan; frames stack left -> right with overlap.
+  const outG=[...Array(10)].map((_,r)=>`<g class="pa-out" data-pa-out="${r}">${fanAt(556+r*16,262,46,['#a9c8e2','#7fb0d6','#5a9cc2','#3a6e9b'])}</g>`).join('');
+  const fcx=356,fcy=146,Rr=11;let fan='';const toXY=(deg,r)=>[fcx+r*Math.sin(deg*Math.PI/180),fcy-r*Math.cos(deg*Math.PI/180)];
+  for(let i=0;i<16;i++)for(let j=0;j<4;j++){const a1=-60+i*7.5,a2=a1+7.5,r1=j*Rr+(j?0:5),r2=(j+1)*Rr;const [x1,y1]=toXY(a1,r1),[x2,y2]=toXY(a1,r2),[x3,y3]=toXY(a2,r2),[x4,y4]=toXY(a2,r1);fan+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r2} ${r2} 0 0 1 ${x3.toFixed(1)} ${y3.toFixed(1)}L${x4.toFixed(1)} ${y4.toFixed(1)}A${r1} ${r1} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${['#f8d2a8','#f6c79a','#f2b37c','#eea062'][j]}" stroke="#fff" stroke-width=".6"/>`;}
+  return panel(16,`${head(6,'Polar Queries: 100 tokens → 640 tokens',6)}
+   <g class="re-a" ${d(.1)}>${math(0,40,W,44,`<mrow>${sub(mi('q'),'<mrow><mi>θ</mi><mo>,</mo><mi>r</mi></mrow>')}<mo>=</mo>${sub(mi('e'),'<mtext>learn</mtext>')}<mo>+</mo><mtext>PE</mtext><mo>(</mo>${sub(mi('θ'),'<mtext>anchor</mtext>')}<mo>,</mo>${sub(mi('r'),'<mtext>anchor</mtext>')}<mo>)</mo></mrow>`,22,'class="re-center"')}</g>
+   <g class="re-a" ${d(.3)}>${tc(gx+78,120,'Temporal Transformer output',14,C.ink,'font-weight="700"')}${tc(gx+78,138,'10 frames × 10 tokens = 100',13,C.muted)}${grid}</g>
+   <g class="re-a" ${d(.6)}>${fan}${tc(fcx,166,'64 polar queries 🔥',13,C.ink,'font-weight="700"')}</g>
+   <g class="re-a" ${d(.8)}>${box(276,198,160,74,C.orangeL,C.orange,10,1.6)}${tc(356,222,'Cross-attention',14,C.ink,'font-weight="700"')}${tc(356,242,'Q: 64 polar queries',12,C.muted)}${tc(356,259,'K, V: 10 tokens of frame τ',12,C.muted)}${arr(356,172,356,196,id,C.orange)}</g>
+   <g class="re-a" ${d(1.0)}><path data-pa-link d="" fill="none" stroke="${C.orange}" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#${id})"/>${arr(438,236,506,236,id)}${tc(472,228,'64 × 384',12,C.ink,'font-weight="650"')}</g>
+   <g class="re-a" ${d(1.1)}>${tc(640,150,'Polar tokens per frame',14,C.ink,'font-weight="700"')}${tc(640,168,'64 tokens each (16 azimuth × 4 range)',12,C.muted)}${outG}${t(540,290,'t0',12,C.muted,'font-weight="600"')}${t(735,290,'t9',12,C.muted,'font-weight="600" text-anchor="end"')}${tc(640,292,'→',13,C.muted)}${tc(640,312,'10 frames × 64 = 640',13,C.blueD,'font-weight="700"')}</g>
+   <g class="re-a" ${d(1.3)}><text data-pa-tau x="356" y="296" text-anchor="middle" font-size="15" font-weight="700" fill="${C.orange}">frame τ = 0</text></g>
+   
+   <g class="re-a" ${d(1.8)}>${box(20,366,345,74,C.goldL,'#d9a21e',12,1.4)}${tc(192,394,'Per frame',15,C.ink,'font-weight="750"')}${tc(192,418,'10 tokens → 64 polar tokens',15,C.ink,'font-weight="600"')}${box(385,366,345,74,C.blueL,C.blue,12,1.4)}${tc(557,394,'Shared across frames',15,C.ink,'font-weight="750"')}${tc(557,418,'token #k = same direction & distance',15,C.ink,'font-weight="600"')}</g>`);
+ }
+ function polarAttnTick(el,k){
+  const tau=k%11;const g=el.querySelector('[data-re-sub="16"]');if(!g)return;
+  g.querySelectorAll('[data-pa-in]').forEach(r=>r.classList.toggle('hl',Number(r.dataset.paIn)===Math.min(tau,9)&&tau<10));
+  g.querySelectorAll('[data-pa-out]').forEach(r=>r.classList.toggle('filled',Number(r.dataset.paOut)<=tau-0&&Number(r.dataset.paOut)<tau+1&&Number(r.dataset.paOut)<=Math.min(tau,9)));
+  const T=g.querySelector('[data-pa-tau]');if(T)T.textContent=tau<10?`frame τ = ${tau}`:'all 10 frames → 640 tokens';
+  const L=g.querySelector('[data-pa-link]');if(L){if(tau<10){const y=150+tau*16+6;L.setAttribute('d',`M${42+162} ${y}C236 ${y} 246 236 272 236`);}else L.setAttribute('d','');}
+ }
  // Step 7: 10 x 16 x 4 = 640 radar tokens.
  function tokensView(id){
   const u=[18,0],v=[9,-14],w=[16,-10.5],ox=112,oy=332;
   let layers='';for(let k=9;k>=0;k--){let g='';for(let i=0;i<16;i++)for(let j=0;j<4;j++){const x=ox+i*u[0]+j*v[0]+k*w[0],y=oy+i*u[1]+j*v[1]+k*w[1];g+=`<path d="M${x} ${y}l${u[0]} ${u[1]}l${v[0]} ${v[1]}l${-u[0]} ${-u[1]}Z" fill="${['#3a6e9b','#418cb6','#5a9cc2','#4a7fae'][(i+j*3+k)%4]}" stroke="#eaf2fb" stroke-width=".7"/>`;}layers+=`<g class="re-pop" ${d(.5+(9-k)*.09)}>${g}</g>`;}
   const strip=[...Array(32)].map((_,i)=>`<g class="re-drop" ${d(1.9+i*.025)}>${box(78+i*19,384,15,26,['#2f5f8a','#3a6e9b','#418cb6','#5a9cc2'][(i*3)%4],'none',3,0)}</g>`).join('');
-  return panel(16,`${head(7,'Radar Tokens',7)}
+  return panel(17,`${head(7,'Radar Tokens',7)}
    <g class="re-a" ${d(.1)}>${math(0,40,W,56,`<mrow>${sub(mi('N'),'<mtext>rad</mtext>')}<mo>=</mo>${sub(mi('T'),mi('r'))}${sub(mi('N'),mi('θ'))}${sub(mi('N'),mi('r'))}<mo>=</mo><mn>10</mn><mo>×</mo><mn>16</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn mathvariant="bold">640</mn></mrow>`,28,'class="re-center"')}</g>
    ${layers}
    <g class="re-a" ${d(1.4)}>${tc(ox+150,oy+26,'16 Azimuth sectors',16,C.ink,'font-weight="700"')}${t(ox+6,oy-22,'4 Range bins',16,C.ink,`font-weight="700" text-anchor="end"`)}<path d="M${ox+16*u[0]+10} ${oy+8}L${ox+16*u[0]+10+9*w[0]} ${oy+8+9*w[1]}" stroke="${C.line}" stroke-width="1.6"/>${t(ox+16*u[0]+22+9*w[0],oy+9*w[1]+14,'10 Time slots',16,C.ink,'font-weight="700"')}</g>
@@ -316,8 +346,8 @@
    <g class="re-a" ${d(2.4)}>${tc(375,440,'640 Radar Tokens × 384',22,C.ink,'font-weight="700"')}${tc(375,470,'→ fed into the VLM together with camera tokens and text tokens',16,C.muted)}</g>`);
  }
 
- const steps=['Title only','Radar encoder pipeline','Step 1 · A radar frame is a point set','Step 1 · What one radar point measures','Step 1 · One point → 8-D feature','Step 1 · One frame → M_t × 8','Step 2 · Fourier encoding of x, y, r','Step 2 · Concatenate → 56-D feature','Step 2 · Shared Point MLP → 384-D embedding','Step 3 · Independent → contextualized points','Step 3 · Self-attention within a frame','Step 4 · Variable points → 10 frame tokens','Step 4 · Cross-attention with learnable queries','Step 5 · Temporal Transformer over 10 slots','Step 5 · Motion across frames','Step 6 · Polar-Time Readout: azimuth × range','Step 7 · 640 radar tokens'];
- const stageOf=[0,0,1,1,1,1,2,2,2,3,3,4,4,5,5,6,7];
+ const steps=['Title only','Radar encoder pipeline','Step 1 · A radar frame is a point set','Step 1 · What one radar point measures','Step 1 · One point → 8-D feature','Step 1 · One frame → M_t × 8','Step 2 · Fourier encoding of x, y, r','Step 2 · Concatenate → 56-D feature','Step 2 · Shared Point MLP → 384-D embedding','Step 3 · Independent → contextualized points','Step 3 · Self-attention within a frame','Step 4 · Variable points → 10 frame tokens','Step 4 · Cross-attention with learnable queries','Step 5 · Temporal Transformer over 10 slots','Step 5 · Motion across frames','Step 6 · Polar-Time Readout: azimuth × range','Step 6 · Learnable polar queries read out each slot','Step 7 · 640 radar tokens'];
+ const stageOf=[0,0,1,1,1,1,2,2,2,3,3,4,4,5,5,6,6,7];
 
  function render(s,edit){
   const id='re-'+s.id.replace(/[^a-z0-9-]/gi,'');
@@ -325,7 +355,7 @@
    <defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${C.line}"/></marker><marker id="${id}-g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${C.green}"/></marker></defs>
    <g class="re-left">${pipeline(id)}</g>
    <g class="re-divider"><path d="M418 10V490" stroke="#dfe5eb" stroke-width="1.5"/></g>
-   <g class="re-right" transform="translate(${X0} 0)">${setView()}${geomView(id)}${featView()}${matView()}${fourierView()}${concatView()}${mlpView(id)}${saPictureView()}${saMathView()}${poolView(id)}${poolMathView()}${temporalView(id)}${temporalExampleView()}${polarView()}${tokensView(id)}</g>
+   <g class="re-right" transform="translate(${X0} 0)">${setView()}${geomView(id)}${featView()}${matView()}${fourierView()}${concatView()}${mlpView(id)}${saPictureView()}${saMathView()}${poolView(id)}${poolMathView()}${temporalView(id)}${temporalExampleView()}${polarView()}${polarAttnView(id)}${tokensView(id)}</g>
   </svg>`;
   return `<div class="alignment-heading re-heading">${edit('title',s.title,'h1','alignment-title')}</div><div class="re-viewport alignment-viewport">${svg}</div>
    <div class="alignment-tools"><button class="scene-button" data-scene-reset>Reset</button><span class="scene-state" aria-live="polite"></span><button class="scene-button scene-advance" data-scene-next>Reveal next</button></div>`;
@@ -340,6 +370,8 @@
   if(gb){const mini=n===4&&!editing;geo.classList.toggle('mini',mini);if(mini){gb.style.transform='';const bb=gb.getBBox(),k=Math.min(300/bb.width,160/bb.height),tx=(W-bb.width*k)/2-bb.x*k,ty=38-bb.y*k;requestAnimationFrame(()=>{gb.style.transform=`translate(${tx}px,${ty}px) scale(${k})`;});}else gb.style.transform='';}
   const next=el.querySelector('[data-scene-next]');if(next){next.disabled=editing;next.textContent=step===last?'Next slide':'Reveal next';}
   clearInterval(el._polarTimer);el._polarTimer=null;polarTick(el,0);
+  clearInterval(el._paTimer);el._paTimer=null;polarAttnTick(el,editing?10:0);
+  if(n===16&&!editing){let k=0;el._paTimer=setInterval(()=>{if(!el.isConnected){clearInterval(el._paTimer);return;}polarAttnTick(el,++k);},900);}
   if(n===15&&!editing){let k=0;el._polarTimer=setInterval(()=>{if(!el.isConnected){clearInterval(el._polarTimer);return;}polarTick(el,++k);},420);}
  }
  window.RAPHY_SCENES.encoder={render,maxStep:steps.length-1,update};

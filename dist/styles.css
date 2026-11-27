@@ -1575,3 +1575,70 @@ body:not(.editing) .reward-detail-slide :is(.rd-select-hint,.rd-source){display:
 .ld-slide .ld-clip{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.97);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
 .ld-slide .ld-clip.on{opacity:1;transform:none;pointer-events:auto}
 .ld-slide .ld-clip video{display:block;height:100%;max-width:100%;border-radius:10px;background:#0b1216;box-shadow:0 .4cqw 1.6cqw rgba(20,40,60,.18)}
+/* Page 7: H_t is split into word tokens first, then the tokens go into the Text Encoder */
+.ours-word-tokens{display:none!important}
+.ours-intro-text{flex-wrap:wrap}
+.ours-intro-split .ours-intro-words{display:flex!important;position:static;transform:none;flex-basis:100%;gap:.5cqw;margin-top:.55cqw;padding-left:2.3cqw}
+.ours-intro-split .ours-intro-sentence{opacity:1}
+.ours-intro-split .ours-intro-words>span{font-size:1.1cqw;opacity:1;transform:none;transition-delay:calc(.2s + var(--w)*.18s)}
+.ours-intro-split .ours-intro-link>path.ours-ht-link{transition-delay:1.05s}
+.ours-intro-split .ours-intro-text{display:grid;grid-template-columns:auto auto;column-gap:.7cqw;row-gap:.5cqw;align-items:baseline}
+.ours-intro-split .ours-intro-words{grid-column:1/-1;margin-top:0}
+.intro-copy{white-space:pre-line}
+.mmlip-stages .alignment-takeaway{margin-top:.5cqw!important}
+.ours-panel .cue-link,.ours-panel .cue-link *{pointer-events:all!important;cursor:pointer}
+.mmlip-encoder .f2-stage{transform:translateY(3cqw)}
+.mmlip-encoder>.slide-body{overflow:hidden}
+@media(min-width:701px){.slide>.slide-body{overflow:hidden}}
+/* Page 9: weighted-loss popover */
+.wl-cols{grid-template-columns:1fr 1.15fr!important;align-items:center}
+.wl-tab tr.wl-t td:last-child b{color:#4f8a4a}.wl-tab tr.wl-c td:last-child b{color:#c0392b}
+.wl-tab tr.wl-c td{color:#7d8b9b}
+.mmlip-confidence .cue-link,.mmlip-confidence .cue-link *{pointer-events:all!important;cursor:pointer}
+.paper-project{margin:1.1cqw 0 0;font-size:1.35cqw;color:#4c687e}
+.paper-project a{color:#064b91;font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
+/* mmLIP attention-map page (project page Fig. 3) */
+.ma-slide:has(.slide-references:empty) .slide-footer{display:none}
+.ma-slide .ma-figure{margin:1.6cqw 0 0;display:flex;flex-direction:column;align-items:center}
+.ma-slide .ma-figure img{display:block;width:86cqw;max-width:100%;height:auto}
+.ma-slide .ma-figure figcaption{margin-top:1cqw;font-size:1.15cqw;line-height:1.45;color:#4c687e;text-align:center}
+.ma-slide .ma-ok{color:#2f8a2f}.ma-slide .ma-bad{color:#c0392b}
+.ma-slide .ma-figure a{color:#064b91}
+/* Page 15: "Please Accept" plea pops out to the right of the venue pill on click (the pill stays centered) */
+.paper-title-main .paper-venue-row{position:relative;display:flex;justify-content:center}
+.paper-title-main .plea{position:absolute;left:calc(50% + 11.4cqw);top:50%;display:flex;align-items:center;gap:.6cqw;white-space:nowrap;opacity:0;transform:translate(-1.5cqw,-50%) scale(.5);transform-origin:left center;pointer-events:none;transition:opacity .3s ease,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.plea-on .paper-title-main .plea{opacity:1;transform:translate(0,-50%) scale(1)}
+.paper-title-main .plea-face{width:4.6cqw;height:auto;display:block;image-rendering:auto;transform-origin:50% 90%}
+.plea-on .paper-title-main .plea-face{animation:pleaBob 1.6s ease-in-out infinite .5s}
+@keyframes pleaBob{0%,100%{transform:translateY(0) rotate(-4deg)}25%{transform:translateY(-.45cqw) rotate(3deg) scale(1.04,.97)}50%{transform:translateY(0) rotate(5deg)}75%{transform:translateY(-.25cqw) rotate(-2deg)}}
+.paper-title-main .plea-text{font-size:1.9cqw;font-weight:800;color:#d97706}
+.paper-title-main .plea-text>span{display:inline-block}
+.plea-on .paper-title-main .plea-text>span{animation:pleaWave 2.4s ease-in-out infinite;animation-delay:calc(.5s + var(--i)*.07s)}
+@keyframes pleaWave{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-.55cqw)}40%{transform:translateY(.1cqw)}}
+/* RaPhy-AD intro video page */
+.lv-slide:has(.slide-references:empty) .slide-footer{display:none}
+.lv-slide .lv-figure{margin:1.4cqw 0 0;display:flex;flex-direction:column;align-items:center}
+.lv-slide .lv-figure video{display:block;width:88cqw;max-width:100%;aspect-ratio:2.4/1;background:#05080b;border-radius:8px}
+.lv-slide .lv-figure figcaption{display:flex;gap:2.4cqw;justify-content:center;margin-top:.9cqw;font-size:1.15cqw;color:#4c687e}
+.lv-slide .lv-figure figcaption b{color:#182a3b;margin-right:.35cqw}.lv-slide .lv-radar{color:#c0392b!important}
+.lv-slide .lv-figure video{width:82cqw}.lv-slide .lv-figure{margin-top:1cqw}
+/* sin/cos popover with live calculator */
+.radar-encoder-slide .cue-link,.radar-encoder-slide .cue-link *{pointer-events:all!important;cursor:pointer}
+.pf-cols{grid-template-columns:1.05fr 1fr!important}
+.pf-tab{margin-bottom:.6cqw}.pf-tab td:nth-child(2),.pf-tab th:nth-child(2){text-align:left}
+.pf-tab tr.pf-same td{background:#fff4e2;font-weight:650}
+.pf-calc{border:1px solid #d6e0ea;border-radius:10px;background:#f7f9fb;padding:1cqw 1.2cqw}
+.pf-calc h4{margin:0 0 .6cqw!important}
+.pf-inputs{display:flex;gap:1.4cqw}
+.pf-inputs label{display:flex;align-items:center;gap:.5cqw;font-size:1.2cqw;font-weight:650;color:#182a3b}
+.pf-inputs input{width:7cqw;font:inherit;font-weight:600;padding:.3cqw .5cqw;border:1.5px solid #9fb1c0;border-radius:6px;background:#fff}
+.pf-svg{display:block;width:100%;height:auto;margin:.6cqw 0}
+.pf-out{display:grid;grid-template-columns:1fr 1fr;gap:.45cqw}
+.pf-out>div{display:flex;justify-content:space-between;align-items:baseline;background:#fff;border:1px solid #e1e8ef;border-radius:6px;padding:.3cqw .6cqw;font-size:1.02cqw;color:#4c687e}
+.pf-out b{font-size:1.2cqw;color:#182a3b}.pf-out .pf-o{border-color:#efc58e;background:#fff8ee}.pf-out .pf-o b{color:#c97a1a}
+.pf-hint{margin:.6cqw 0 0;font-size:1cqw;color:#6d8497}
+/* Page 22 step 6-b: frame-by-frame polar readout */
+.radar-encoder-slide .pa-hl{opacity:0;transition:opacity .25s}
+.radar-encoder-slide [data-pa-in].hl .pa-hl{opacity:1}
+.radar-encoder-slide .pa-out{opacity:0;transform:translateX(-14px);transition:opacity .35s,transform .45s cubic-bezier(.3,1.4,.5,1)}
+.radar-encoder-slide .pa-out.filled{opacity:1;transform:none}
